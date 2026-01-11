@@ -524,7 +524,7 @@
     // difficulty: "中級", "上級", "鬼レベル"
     // keywords: Google検索用キーワード
     const questionDatabase = [
-        // === 助産管理 ===
+        // === 助産管理 === (全15問)
         {
             id: 101, genre: "助産管理", difficulty: "中級",
             question: "助産師の定義が規定されている法律はどれか。",
@@ -561,7 +561,6 @@
             mainExplanation: "院内助産や助産外来において最も重要なのは「正常と異常の境界」を見極めることであり、そのためのスクリーニング基準の作成と遵守が安全管理の核心です。",
             keywords: ["院内助産 ガイドライン", "院内助産 リスクマネジメント", "助産業務ガイドライン スクリーニング"]
         },
-        // --- AIが追加した助産管理問題 ---
         {
             id: 104, genre: "助産管理", difficulty: "中級",
             question: "助産師が「へその緒を切る」行為は、保健師助産師看護師法において何と規定されているか。",
@@ -578,10 +577,10 @@
             id: 105, genre: "助産管理", difficulty: "上級",
             question: "助産所における出産の対象とならないのはどれか。",
             options: [
-                { text: "妊娠高血圧症候群と診断された妊婦", isCorrect: true, feedback: "助産所は正常分娩が対象であり、ハイリスク妊娠は取り扱いません。" },
-                { text: "前回帝王切開既往があるが、今回は経腟分娩を希望する妊婦", isCorrect: false, feedback: "VBACは助産所では原則行わず、病院での管理が必要です。" },
+                { text: "妊娠高血圧症候群と診断された妊婦", isCorrect: false, feedback: "ハイリスク妊娠であり、助産所での分娩はできません。" },
+                { text: "前回帝王切開既往があるが、今回は経腟分娩を希望する妊婦", isCorrect: false, feedback: "VBACは病院での管理が必要です。" },
                 { text: "多胎妊娠", isCorrect: false, feedback: "多胎妊娠はハイリスクであり、助産所での分娩はできません。" },
-                { text: "上記すべて", isCorrect: true, feedback: "妊娠高血圧症候群、前回帝王切開既往、多胎妊娠はいずれも助産所の対象外です。" }
+                { text: "上記すべて", isCorrect: true, feedback: "これらはいずれも助産所の対象外です。助産所は正常分娩のみを扱います。" }
             ],
             mainExplanation: "助産所は、正常な妊娠・分娩・産褥経過が見込まれる女性のみを対象とします。リスクのあるケースは医療機関との連携が必要です。",
             keywords: ["助産所 対象範囲", "助産所 リスク管理"]
@@ -634,8 +633,81 @@
             mainExplanation: "インフォームドコンセントは、妊産婦が自らの意思で医療行為を選択するための重要なプロセスです。助産師は、情報の提供だけでなく、その理解を支援し、自己決定を尊重する姿勢が求められます。",
             keywords: ["インフォームドコンセント 助産師", "妊産婦 自己決定支援"]
         },
+        {
+            id: 110, genre: "助産管理", difficulty: "中級",
+            question: "助産師の業務内容として、単独で行うことができないのはどれか。",
+            options: [
+                { text: "妊娠中の保健指導", isCorrect: false, feedback: "助産師が単独で行える業務です。" },
+                { text: "正常分娩の介助", isCorrect: false, feedback: "助産師の主要な業務であり、単独で行えます。" },
+                { text: "新生児の健康診査", isCorrect: false, feedback: "助産師が単独で行える業務です。" },
+                { text: "帝王切開術の実施", isCorrect: true, feedback: "正解。帝王切開術は医師の業務であり、助産師は行えません。" }
+            ],
+            mainExplanation: "助産師は正常な妊娠・分娩・産褥の管理、新生児のケア、保健指導を自らの判断で行えますが、帝王切開などの手術や異常時の医療行為は医師の業務です。",
+            keywords: ["助産師 業務範囲", "保健師助産師看護師法 業務"]
+        },
+        {
+            id: 111, genre: "助産管理", difficulty: "上級",
+            question: "助産師が行う会陰保護の目的として最も重要なのはどれか。",
+            options: [
+                { text: "分娩時間の短縮", isCorrect: false, feedback: "会陰保護は分娩時間の短縮を目的としません。" },
+                { text: "会陰裂傷の防止または最小化", isCorrect: true, feedback: "正解。会陰保護の主要な目的は、裂傷を防ぎ、母体の回復を促すことです。" },
+                { text: "胎児の娩出をスムーズにする", isCorrect: false, feedback: "胎児の娩出は母体のいきみと子宮収縮によります。" },
+                { text: "分娩時の出血量の減少", isCorrect: false, feedback: "出血量減少に直接寄与するわけではありません。" }
+            ],
+            mainExplanation: "会陰保護は、会陰部の組織が無理なく伸展するよう支持し、裂傷を防止または最小限に抑えることで、母体の回復を促進し、産後の合併症リスクを低減します。",
+            keywords: ["会陰保護 目的", "助産師 会陰裂傷"]
+        },
+        {
+            id: 112, genre: "助産管理", difficulty: "鬼レベル",
+            question: "助産師の倫理綱領において、最も基本的かつ重要な原則はどれか。",
+            options: [
+                { text: "医療経済効率の最大化", isCorrect: false, feedback: "倫理綱領の直接的な原則ではありません。" },
+                { text: "科学的根拠に基づいた医療の実践", isCorrect: false, feedback: "重要ですが、最も基本的な原則ではありません。" },
+                { text: "対象者の自己決定権の尊重", isCorrect: true, feedback: "正解。自律性の尊重は、助産ケアの根幹をなす倫理原則です。" },
+                { text: "助産師の専門性の維持・向上", isCorrect: false, feedback: "重要ですが、対象者への原則ではありません。" }
+            ],
+            mainExplanation: "助産師の倫理綱領では、対象者（妊産褥婦とその家族）の尊厳と自己決定権の尊重が最も基本的な原則とされています。これはインフォームドコンセントの根拠にもなります。",
+            keywords: ["助産師 倫理綱領", "自己決定権 尊重"]
+        },
+        {
+            id: 113, genre: "助産管理", difficulty: "中級",
+            question: "助産師の継続教育における目的として適切でないのはどれか。",
+            options: [
+                { text: "最新の知識・技術の習得", isCorrect: false, feedback: "適切です。" },
+                { text: "専門職としての質の維持・向上", isCorrect: false, feedback: "適切です。" },
+                { text: "助産師の業務独占の拡大", isCorrect: true, feedback: "正解。業務独占の拡大は継続教育の直接的な目的ではありません。" },
+                { text: "対象者への安全で質の高いケアの提供", isCorrect: false, feedback: "適切です。" }
+            ],
+            mainExplanation: "助産師の継続教育は、助産ケアの質と安全性を高め、専門職としての責任を果たすことを目的としています。業務独占の拡大は、法改正などによって検討されるものであり、継続教育の直接的な目的ではありません。",
+            keywords: ["助産師 継続教育", "助産師の役割"]
+        },
+        {
+            id: 114, genre: "助産管理", difficulty: "上級",
+            question: "助産師が育児支援を行う上で、特に注意すべきことはどれか。",
+            options: [
+                { text: "自身の育児経験を前面に出してアドバイスする", isCorrect: false, feedback: "個人の経験は参考になることもありますが、普遍的なアドバイスとは限りません。押し付けにならないよう注意が必要です。" },
+                { text: "母親の育児方法を否定せず、自己肯定感を高める支援をする", isCorrect: true, feedback: "正解。母親の自己肯定感を尊重し、個別性に合わせた支援が重要です。" },
+                { text: "専門用語を多用し、知識の豊富さを示す", isCorrect: false, feedback: "分かりやすい言葉で、相手の理解度に合わせて説明することが大切です。" },
+                { text: "育児の悩みはすべて助産師が解決すべきと考える", isCorrect: false, feedback: "助産師は支援者であり、すべての問題を解決するのではなく、母親が自ら解決できる力を引き出すことが重要です。" }
+            ],
+            mainExplanation: "育児支援において、助産師は母親の主体性を尊重し、自己肯定感を育むような関わりが求められます。一方的な指導ではなく、傾聴と共感に基づいた支援が重要です。",
+            keywords: ["助産師 育児支援", "母親の自己肯定感"]
+        },
+        {
+            id: 115, genre: "助産管理", difficulty: "鬼レベル",
+            question: "助産師の多職種連携において、最も効果的な連携を阻害する要因はどれか。",
+            options: [
+                { text: "明確な役割分担と責任範囲の規定", isCorrect: false, feedback: "これは効果的な連携を促進する要因です。" },
+                { text: "定期的な情報共有とカンファレンスの実施", isCorrect: false, feedback: "これは効果的な連携を促進する要因です。" },
+                { text: "職種間の専門性への理解不足と相互不信", isCorrect: true, feedback: "正解。職種間の理解不足や不信感は、円滑な連携を阻害する最大の要因となります。" },
+                { text: "共通の目標設定と達成への意識共有", isCorrect: false, feedback: "これは効果的な連携を促進する要因です。" }
+            ],
+            mainExplanation: "多職種連携を円滑に進めるためには、各職種の専門性を理解し尊重すること、そして相互の信頼関係を構築することが不可欠です。職種間の壁や偏見は、連携を阻害する大きな要因となります。",
+            keywords: ["助産師 多職種連携", "チーム医療 阻害要因"]
+        },
 
-        // === 遺伝子 ===
+
+        // === 遺伝子 === (全15問)
         {
             id: 201, genre: "遺伝子", difficulty: "中級",
             question: "ダウン症候群で最も頻度の高い核型はどれか。",
@@ -653,7 +725,7 @@
             question: "X連鎖劣性遺伝（潜性遺伝）について正しいのはどれか。",
             options: [
                 { text: "父親が患者の場合、男児は50%で発症する。", isCorrect: false, feedback: "父親のX染色体は女児にのみ受け継がれるため、男児は発症しません。" },
-                { text: "母親が保因者の場合、女児は50%で発因者になるが、発症は稀である。", isCorrect: true, feedback: "正解。女児は50%で保因者になりますが、発症は稀です。" },
+                { text: "母親が保因者の場合、女児は50%で保因者になるが、発症は稀である。", isCorrect: true, feedback: "正解。女児は50%で保因者になりますが、発症は稀です。" },
                 { text: "男性の発症者が女性より少ない。", isCorrect: false, feedback: "男性はX染色体が1本しかないため、変異があると必ず発症し、女性より発症者が多くなります。" },
                 { text: "世代を飛ばさずに連続して発症する。", isCorrect: false, feedback: "保因者の女性を通じて世代を飛ばす（隔世遺伝）ように見えるのが特徴です。" }
             ],
@@ -672,7 +744,6 @@
             mainExplanation: "ベイズの定理により、事前確率（この場合は母体年齢による染色体異常の有病率）が低いと、たとえ検査精度が高くても陽性的中率は低くなります。これが若年者へのNIPT推奨が慎重である理由の一つです。",
             keywords: ["NIPT 陽性的中率 母体年齢", "ベイズの定理 感度 特異度"]
         },
-        // --- AIが追加した遺伝子問題 ---
         {
             id: 204, genre: "遺伝子", difficulty: "中級",
             question: "常染色体優性遺伝病の特徴として誤っているのはどれか。",
@@ -745,8 +816,81 @@
             mainExplanation: "生殖細胞系列遺伝子治療は、治療を受けた個体だけでなく、その子孫にも遺伝子改変が継承されるため、その影響の予測不能性や人類の遺伝子プールへの影響など、極めて重大な倫理的課題を抱えています。",
             keywords: ["生殖細胞系列遺伝子治療 倫理", "遺伝子治療 倫理的課題"]
         },
+        {
+            id: 210, genre: "遺伝子", difficulty: "中級",
+            question: "常染色体劣性遺伝病で、患者の子孫に遺伝病が発現する確率が最も高いのはどれか。",
+            options: [
+                { text: "患者と健常者（保因者ではない）の子", isCorrect: false, feedback: "すべて保因者となり、発症はしません。" },
+                { text: "患者と保因者の子", isCorrect: true, feedback: "正解。50%の確率で患者、50%の確率で保因者となります。" },
+                { text: "保因者同士の子", isCorrect: false, feedback: "25%の確率で患者、50%の確率で保因者、25%の確率で健常者となります。" },
+                { text: "患者同士の子", isCorrect: false, feedback: "すべて患者となりますが、選択肢の中で最も高いわけではありません。" }
+            ],
+            mainExplanation: "常染色体劣性遺伝では、両親から異常遺伝子を受け継いだ場合に発症します。患者と保因者の間の子供は、50%の確率で発症します。",
+            keywords: ["常染色体劣性遺伝 遺伝確率", "遺伝カウンセリング"]
+        },
+        {
+            id: 211, genre: "遺伝子", difficulty: "上級",
+            question: "遺伝子検査の結果、VUS（Variant of Uncertain Significance）と判定された場合の説明として最も適切なのはどれか。",
+            options: [
+                { text: "将来的に必ず発症するが、時期は不明である。", isCorrect: false, feedback: "VUSは病原性が確定していない変異であり、必ず発症するとは限りません。" },
+                { text: "病原性が不明な変異であり、現時点では疾患との関連を断定できない。", isCorrect: true, feedback: "正解。VUSは臨床的意義が不明な変異を指します。" },
+                { text: "良性変異であり、疾患発症のリスクはない。", isCorrect: false, feedback: "良性変異とは異なり、将来的に病原性が判明する可能性もあります。" },
+                { text: "疾患発症のリスクが非常に高いため、予防的治療を推奨する。", isCorrect: false, feedback: "病原性が不明なため、予防的治療を推奨することはできません。" }
+            ],
+            mainExplanation: "VUS（Variant of Uncertain Significance）は、遺伝子変異があるものの、それが疾患の原因となる病原性変異なのか、あるいは無害な多型なのかが現在の科学的知見では判断できない場合に用いられます。",
+            keywords: ["VUS 遺伝子検査", "臨床的意義不明の変異"]
+        },
+        {
+            id: 212, genre: "遺伝子", difficulty: "鬼レベル",
+            question: "着床前診断（PGT）の種類のうち、染色体異数性を検出する目的で行われるのはどれか。",
+            options: [
+                { text: "PGT-M (monogenic/single gene defects)", isCorrect: false, feedback: "単一遺伝子疾患の検出が目的です。" },
+                { text: "PGT-SR (structural chromosomal rearrangements)", isCorrect: false, feedback: "染色体構造異常の検出が目的です。" },
+                { text: "PGT-A (aneuploidy)", isCorrect: true, feedback: "正解。染色体異数性（数的異常）の検出が目的です。" },
+                { text: "PGT-HLA (HLA matching)", isCorrect: false, feedback: "HLA適合胚の選択が目的です。" }
+            ],
+            mainExplanation: "着床前診断（PGT）は、体外受精で得られた胚の遺伝子・染色体異常を調べる検査です。PGT-Aは、ダウン症候群などの染色体異数性（数的異常）を検出するために行われます。",
+            keywords: ["着床前診断 PGT-A", "染色体異数性 検出"]
+        },
+        {
+            id: 213, genre: "遺伝子", difficulty: "中級",
+            question: "遺伝性乳がん卵巣がん症候群（HBOC）の原因遺伝子として最も代表的なのはどれか。",
+            options: [
+                { text: "CFTR遺伝子", isCorrect: false, feedback: "嚢胞性線維症の原因遺伝子です。" },
+                { text: "FBN1遺伝子", isCorrect: false, feedback: "マルファン症候群の原因遺伝子です。" },
+                { text: "BRCA1/2遺伝子", isCorrect: true, feedback: "正解。HBOCの主要な原因遺伝子です。" },
+                { text: "Huntingtin遺伝子", isCorrect: false, feedback: "ハンチントン病の原因遺伝子です。" }
+            ],
+            mainExplanation: "遺伝性乳がん卵巣がん症候群（HBOC）は、BRCA1またはBRCA2遺伝子の病的バリアント（変異）によって引き起こされ、乳がんや卵巣がんのリスクを高めます。",
+            keywords: ["HBOC 原因遺伝子", "BRCA1 BRCA2"]
+        },
+        {
+            id: 214, genre: "遺伝子", difficulty: "上級",
+            question: "遺伝子疾患の治療法の一つである「遺伝子治療」について、現在最も臨床応用が進んでいる方法はどれか。",
+            options: [
+                { text: "ゲノム編集による生殖細胞系列の改変", isCorrect: false, feedback: "倫理的課題が多く、臨床応用には至っていません。" },
+                { text: "ウイルスベクターを用いた体細胞遺伝子導入", isCorrect: true, feedback: "正解。欠損遺伝子の補充などで多くの臨床研究・応用が行われています。" },
+                { text: "クローン技術による患者個体の作成", isCorrect: false, feedback: "遺伝子治療とは異なります。" },
+                { text: "mRNAワクチンによる遺伝子発現制御", isCorrect: false, feedback: "mRNAワクチンは感染症予防が主目的であり、遺伝子治療とは異なります。" }
+            ],
+            mainExplanation: "遺伝子治療は、疾患の原因となる遺伝子の異常を修正したり、新たな遺伝子を導入したりすることで治療を目指すものです。現在、ウイルスベクターを用いた体細胞遺伝子導入が最も臨床応用が進んでおり、一部の難病で承認されています。",
+            keywords: ["遺伝子治療 臨床応用", "ウイルスベクター 遺伝子導入"]
+        },
+        {
+            id: 215, genre: "遺伝子", difficulty: "鬼レベル",
+            question: "染色体検査において、G-バンド法で検出できる異常の最小サイズはどの程度か。",
+            options: [
+                { text: "数塩基対の点変異", isCorrect: false, feedback: "これはシークエンス解析で検出されます。" },
+                { text: "数キロ塩基対の欠失・重複", isCorrect: false, feedback: "これはFISH法やマイクロアレイで検出されます。" },
+                { text: "数メガ塩基対の欠失・重複", isCorrect: true, feedback: "正解。G-バンド法は比較的大きな染色体構造異常を検出できます。" },
+                { text: "染色体全体の数的異常のみ", isCorrect: false, feedback: "数的異常だけでなく、大きな構造異常も検出可能です。" }
+            ],
+            mainExplanation: "G-バンド法は、光学顕微鏡で染色体パターンを観察する方法であり、数メガ塩基対以上の比較的大きな染色体構造異常（欠失、重複、転座など）や数的異常を検出するのに適しています。",
+            keywords: ["Gバンド法 検出限界", "染色体検査"]
+        },
 
-        // === 超音波検査 ===
+
+        // === 超音波検査 === (全15問)
         {
             id: 301, genre: "超音波検査", difficulty: "中級",
             question: "妊娠初期の超音波検査で、分娩予定日決定に最も適している指標はどれか。",
@@ -783,7 +927,6 @@
             mainExplanation: "胎児貧血（パルボウイルス感染や血液型不適合など）では、血液の粘稠度が下がり、代償的に循環量が増えるため、中大脳動脈の収縮期最高血流速度（MCA-PSV）が上昇します。",
             keywords: ["胎児貧血 ドプラ MCA-PSV", "中大脳動脈最高血流速度"]
         },
-        // --- AIが追加した超音波検査問題 ---
         {
             id: 304, genre: "超音波検査", difficulty: "中級",
             question: "胎児の超音波検査で、羊水量の評価に用いられる指標はどれか。",
@@ -856,8 +999,81 @@
             mainExplanation: "胎児水腫は、胎児の全身に浮腫が見られる重篤な病態で、胸水、腹水、心嚢液、皮膚浮腫のうち2つ以上を認めることで診断されます。",
             keywords: ["胎児水腫 超音波診断", "非免疫性胎児水腫"]
         },
+        {
+            id: 310, genre: "超音波検査", difficulty: "中級",
+            question: "妊娠中期以降の超音波検査で、胎児の発育評価に用いられる主要な指標として誤っているのはどれか。",
+            options: [
+                { text: "BPD (児頭大横径)", isCorrect: false, feedback: "主要な指標の一つです。" },
+                { text: "FL (大腿骨長)", isCorrect: false, feedback: "主要な指標の一つです。" },
+                { text: "CRL (頭殿長)", isCorrect: true, feedback: "正解。CRLは妊娠初期の指標であり、中期以降は誤差が大きくなります。" },
+                { text: "AC (腹囲)", isCorrect: false, feedback: "主要な指標の一つです。" }
+            ],
+            mainExplanation: "妊娠中期以降の胎児発育評価には、BPD（児頭大横径）、FL（大腿骨長）、AC（腹囲）が主に用いられます。これらを組み合わせて推定体重（EFW）を算出します。",
+            keywords: ["胎児発育評価 超音波", "妊娠中期 超音波指標"]
+        },
+        {
+            id: 311, genre: "超音波検査", difficulty: "上級",
+            question: "臍帯ドプラ検査で、臍帯動脈の拡張期血流が消失（AEDV）または逆流（REDV）している場合、何を示唆しているか。",
+            options: [
+                { text: "胎児の成熟が促進されている", isCorrect: false, feedback: "これは胎児の状態が悪化していることを示します。" },
+                { text: "胎児が十分に栄養摂取できている", isCorrect: false, feedback: "これは胎盤機能不全を示唆します。" },
+                { text: "胎盤機能不全による胎児仮死のリスク増大", isCorrect: true, feedback: "正解。胎盤機能不全が重度であることを示し、胎児仮死のリスクが高い状態です。" },
+                { text: "胎児の心臓に異常がある", isCorrect: false, feedback: "心臓の異常とは直接関係ありません。" }
+            ],
+            mainExplanation: "臍帯動脈のAEDVやREDVは、胎盤の血管抵抗が著しく上昇していることを意味し、胎盤機能不全が重度であることを示します。これは胎児仮死のリスクが非常に高い状態であり、早急な対応が必要です。",
+            keywords: ["臍帯動脈 AEDV REDV", "胎盤機能不全 ドプラ"]
+        },
+        {
+            id: 312, genre: "超音波検査", difficulty: "鬼レベル",
+            question: "胎児の脳室拡大が疑われる場合、超音波検査で測定する最も重要な指標はどれか。",
+            options: [
+                { text: "BPD (児頭大横径)", isCorrect: false, feedback: "脳室拡大の直接的な指標ではありません。" },
+                { text: "側脳室後角幅", isCorrect: true, feedback: "正解。側脳室後角の幅が10mm以上で脳室拡大と診断されます。" },
+                { text: "小脳横径", isCorrect: false, feedback: "小脳の大きさを評価する指標です。" },
+                { text: "脳幹の長さ", isCorrect: false, feedback: "脳幹の長さは脳室拡大の指標ではありません。" }
+            ],
+            mainExplanation: "胎児の脳室拡大（水頭症）の診断には、側脳室後角の幅が最も重要な指標となります。10mm以上で脳室拡大と診断され、経過観察やさらなる精査が必要となります。",
+            keywords: ["胎児脳室拡大 超音波", "側脳室後角幅"]
+        },
+        {
+            id: 313, genre: "超音波検査", difficulty: "中級",
+            question: "経腟超音波検査が特に有用なのは、以下のどの状況か。",
+            options: [
+                { text: "妊娠後期における胎児発育評価", isCorrect: false, feedback: "主に経腹超音波で行われます。" },
+                { text: "子宮頸管長の測定と切迫早産の診断", isCorrect: true, feedback: "正解。子宮頸管長は経腟超音波で正確に測定できます。" },
+                { text: "胎児の心臓スクリーニング", isCorrect: false, feedback: "主に経腹超音波で行われます。" },
+                { text: "胎盤の位置確認（前置胎盤など）", isCorrect: false, feedback: "経腹超音波でも確認可能ですが、内子宮口との関係は経腟がより正確です。" }
+            ],
+            mainExplanation: "経腟超音波検査は、プローブが子宮頸部に近いため、子宮頸管長や内子宮口の状態をより詳細に評価でき、切迫早産のリスク評価に非常に有用です。",
+            keywords: ["経腟超音波検査 用途", "子宮頸管長測定"]
+        },
+        {
+            id: 314, genre: "超音波検査", difficulty: "上級",
+            question: "胎児の形態異常スクリーニングにおいて、NT（Nuchal Translucency：項部透過像）の測定が特に重要な時期はいつか。",
+            options: [
+                { text: "妊娠初期（5～7週）", isCorrect: false, feedback: "NT測定には早すぎます。" },
+                { text: "妊娠初期（11～13週）", isCorrect: true, feedback: "正解。この時期にNT測定が行われ、染色体異常のリスク評価に用いられます。" },
+                { text: "妊娠中期（20～24週）", isCorrect: false, feedback: "この時期は詳細な形態スクリーニングが行われますが、NT測定は適しません。" },
+                { text: "妊娠後期（30週以降）", isCorrect: false, feedback: "この時期は胎児発育やWell-being評価が主です。" }
+            ],
+            mainExplanation: "NT（項部透過像）は、胎児の首の後ろの皮下組織の厚みを測定するもので、妊娠11週0日から13週6日という限られた期間に、染色体異常（特にダウン症候群）のリスクを評価するために行われます。",
+            keywords: ["NT測定 時期", "項部透過像 染色体異常"]
+        },
+        {
+            id: 315, genre: "超音波検査", difficulty: "鬼レベル",
+            question: "胎児ドプラ検査における「脳血流再分配（Brain Sparing Effect）」について正しいのはどれか。",
+            options: [
+                { text: "胎児の心臓機能が亢進している状態を示す。", isCorrect: false, feedback: "これは胎児が低酸素状態にあることを示します。" },
+                { text: "中大脳動脈の抵抗指数（RI）が上昇し、臍帯動脈のRIが低下する。", isCorrect: false, feedback: "逆です。中大脳動脈のRIは低下し、臍帯動脈のRIは上昇します。" },
+                { text: "胎児が低酸素状態にあるため、脳への血流を優先している状態。", isCorrect: true, feedback: "正解。胎児が低酸素ストレスに曝されている場合に起こる適応反応です。" },
+                { text: "胎児の成長が促進されていることを示す。", isCorrect: false, feedback: "これはIUGRや胎児仮死のサインです。" }
+            ],
+            mainExplanation: "脳血流再分配（Brain Sparing Effect）は、胎児が低酸素状態に陥った際に、脳への血流を優先的に確保しようとする生体防御反応です。具体的には、中大脳動脈の抵抗指数（RI）が低下し、臍帯動脈のRIが上昇することで評価されます。",
+            keywords: ["脳血流再分配 ドプラ", "Brain Sparing Effect"]
+        },
 
-        // === 周産期生理 (AI追加) ===
+
+        // === 周産期生理 === (全15問)
         {
             id: 401, genre: "周産期生理", difficulty: "中級",
             question: "妊娠中に増加するホルモンのうち、子宮収縮を抑制する作用があるのはどれか。",
@@ -930,8 +1146,117 @@
             mainExplanation: "妊娠中は、分娩時の出血に備えて凝固因子が増加し、線溶系が抑制されるため、血液は凝固亢進状態となり、血栓塞栓症のリスクが高まります。",
             keywords: ["妊娠中 血液凝固能", "妊娠 血栓リスク"]
         },
+        {
+            id: 407, genre: "周産期生理", difficulty: "中級",
+            question: "妊娠によって母体の循環器系に起こる変化として正しいのはどれか。",
+            options: [
+                { text: "心拍出量は減少する", isCorrect: false, feedback: "心拍出量は増加します。" },
+                { text: "血圧は全妊娠期間を通して上昇する", isCorrect: false, feedback: "中期には低下傾向が見られます。" },
+                { text: "循環血液量は増加する", isCorrect: true, feedback: "正解。胎盤灌流の維持や分娩時の出血に備えて増加します。" },
+                { text: "末梢血管抵抗は増加する", isCorrect: false, feedback: "末梢血管抵抗は低下します。" }
+            ],
+            mainExplanation: "妊娠中は、胎児への血流確保と分娩時の出血に備えるため、循環血液量、心拍出量が増加し、末梢血管抵抗は低下します。",
+            keywords: ["妊娠中 循環器系変化", "循環血液量増加 妊娠"]
+        },
+        {
+            id: 408, genre: "周産期生理", difficulty: "上級",
+            question: "妊娠中の呼吸器系の変化で、過換気状態になる主な理由として正しいのはどれか。",
+            options: [
+                { text: "胎児の酸素消費量が増加するため", isCorrect: false, feedback: "胎児の酸素消費量増加は母体の呼吸量増加の要因ですが、直接的な過換気状態の原因ではありません。" },
+                { text: "横隔膜が挙上し、肺活量が減少するため", isCorrect: false, feedback: "横隔膜挙上は肺活量を減少させますが、過換気状態の原因ではありません。" },
+                { text: "プロゲステロンによる呼吸中枢への刺激", isCorrect: true, feedback: "正解。プロゲステロンの作用により呼吸中枢が刺激され、呼吸回数や一回換気量が増加します。" },
+                { text: "貧血による代償反応", isCorrect: false, feedback: "貧血も呼吸数増加の要因ですが、過換気状態の主要な原因はホルモンです。" }
+            ],
+            mainExplanation: "妊娠中の母体は、プロゲステロンの呼吸中枢への直接作用により、呼吸回数や一回換気量が増加し、慢性的な過換気状態となります。これによりPaCO2が低下します。",
+            keywords: ["妊娠中 呼吸器系変化", "プロゲステロン 過換気"]
+        },
+        {
+            id: 409, genre: "周産期生理", difficulty: "鬼レベル",
+            question: "分娩第2期の開始から終了までの期間で、経産婦において平均的に最も短いのはどれか。",
+            options: [
+                { text: "初産婦の潜伏期", isCorrect: false, feedback: "潜伏期は分娩第1期です。" },
+                { text: "経産婦の活動期", isCorrect: false, feedback: "活動期は分娩第1期です。" },
+                { text: "初産婦の分娩第2期", isCorrect: false, feedback: "初産婦の第2期は経産婦より長いです。" },
+                { text: "経産婦の分娩第2期", isCorrect: true, feedback: "正解。経産婦は子宮口全開大から児娩出までが初産婦より短く、通常30分～1時間程度です。" }
+            ],
+            mainExplanation: "分娩経過は初産婦と経産婦で大きく異なり、特に分娩第2期（子宮口全開大から児娩出まで）は、経産婦の方が子宮頸管や骨盤底筋が伸展しやすいため、初産婦に比べて著しく短縮されます。",
+            keywords: ["分娩第2期 期間", "初産婦 経産婦 分娩時間"]
+        },
+        {
+            id: 410, genre: "周産期生理", difficulty: "中級",
+            question: "妊娠中にみられる色素沈着の主な原因となるホルモンはどれか。",
+            options: [
+                { text: "エストロゲン", isCorrect: false, feedback: "エストロゲンも関与しますが、直接的な原因ではありません。" },
+                { text: "プロゲステロン", isCorrect: false, feedback: "プロゲステロンも関与しますが、直接的な原因ではありません。" },
+                { text: "メラニン細胞刺激ホルモン (MSH)", isCorrect: true, feedback: "正解。MSHの増加が色素沈着を促進します。" },
+                { text: "ヒト絨毛性ゴナドトロピン (hCG)", isCorrect: false, feedback: "hCGは妊娠の維持に関わるホルモンです。" }
+            ],
+            mainExplanation: "妊娠中の色素沈着（肝斑、乳輪の黒ずみ、正中線など）は、胎盤から分泌されるメラニン細胞刺激ホルモン（MSH）の増加が主な原因とされています。",
+            keywords: ["妊娠中 色素沈着", "MSH 妊娠"]
+        },
+        {
+            id: 411, genre: "周産期生理", difficulty: "上級",
+            question: "分娩後、子宮復古を促進する因子として最も重要なのはどれか。",
+            options: [
+                { text: "早期離床", isCorrect: false, feedback: "早期離床は復古を助けますが、最も重要ではありません。" },
+                { text: "授乳", isCorrect: true, feedback: "正解。授乳によるオキシトシン分泌が子宮収縮を促し、復古を促進します。" },
+                { text: "十分な睡眠", isCorrect: false, feedback: "睡眠は回復に重要ですが、直接的な復古促進因子ではありません。" },
+                { text: "適切なカロリー摂取", isCorrect: false, feedback: "栄養は回復に重要ですが、直接的な復古促進因子ではありません。" }
+            ],
+            mainExplanation: "分娩後の子宮復古は、子宮が妊娠前の状態に戻る過程です。授乳によって分泌されるオキシトシンは、子宮の収縮を促し、悪露の排出や子宮のサイズ縮小に大きく寄与します。",
+            keywords: ["子宮復古 促進因子", "授乳 オキシトシン"]
+        },
+        {
+            id: 412, genre: "周産期生理", difficulty: "鬼レベル",
+            question: "胎児の呼吸運動の開始に最も重要な役割を果たす肺の成熟指標はどれか。",
+            options: [
+                { text: "肺の容積", isCorrect: false, feedback: "容積だけでなく、機能的な成熟が重要です。" },
+                { text: "肺胞の形成", isCorrect: false, feedback: "肺胞形成も重要ですが、呼吸運動開始の直接的な指標ではありません。" },
+                { text: "肺サーファクタントの産生", isCorrect: true, feedback: "正解。サーファクタントが十分に産生されることで肺胞が虚脱せず、出生後の呼吸が可能になります。" },
+                { text: "気管支の分岐", isCorrect: false, feedback: "気管支の分岐は早期に完了します。" }
+            ],
+            mainExplanation: "出生後の肺呼吸を開始し維持するためには、肺胞の虚脱を防ぐ肺サーファクタントが十分に産生されていることが不可欠です。サーファクタントは妊娠後期に増加し、肺の成熟度を示す重要な指標となります。",
+            keywords: ["胎児呼吸運動 肺成熟", "肺サーファクタント 産生"]
+        },
+        {
+            id: 413, genre: "周産期生理", difficulty: "中級",
+            question: "妊娠中の血液検査で、生理的に増加する項目はどれか。",
+            options: [
+                { text: "ヘモグロビン濃度", isCorrect: false, feedback: "相対的に低下します（生理的貧血）。" },
+                { text: "血小板数", isCorrect: false, feedback: "変化なしまたは軽度低下です。" },
+                { text: "白血球数", isCorrect: true, feedback: "正解。特に好中球が増加します。" },
+                { text: "血清鉄", isCorrect: false, feedback: "鉄は需要が増えるため、不足しがちです。" }
+            ],
+            mainExplanation: "妊娠中は、感染防御機能の亢進や炎症反応への対応のため、白血球数（特に好中球）が生理的に増加します。",
+            keywords: ["妊娠中 血液検査 生理的変化", "白血球数増加 妊娠"]
+        },
+        {
+            id: 414, genre: "周産期生理", difficulty: "上級",
+            question: "胎盤の機能として誤っているのはどれか。",
+            options: [
+                { text: "胎児への栄養供給", isCorrect: false, feedback: "正しい機能です。" },
+                { text: "胎児の排泄物処理", isCorrect: false, feedback: "正しい機能です。" },
+                { text: "母体からの抗体移行（免疫付与）", isCorrect: false, feedback: "正しい機能です。" },
+                { text: "母体と胎児の血液の直接混合", isCorrect: true, feedback: "正解。胎盤は血液が直接混ざらないように隔壁となっています。" }
+            ],
+            mainExplanation: "胎盤は母体と胎児の間で物質交換を行う重要な臓器ですが、血液が直接混合することはありません。胎盤を介して酸素、栄養、抗体が胎児に供給され、二酸化炭素や老廃物が母体へ排出されます。",
+            keywords: ["胎盤 機能", "母児間血液混合"]
+        },
+        {
+            id: 415, genre: "周産期生理", difficulty: "鬼レベル",
+            question: "妊娠後期にみられる仰臥位低血圧症候群のメカニズムとして正しいのはどれか。",
+            options: [
+                { text: "胎児が下大静脈を圧迫し、心拍出量が減少する。", isCorrect: true, feedback: "正解。仰臥位で増大した子宮が下大静脈を圧迫するため、静脈還流が低下し心拍出量が減少します。" },
+                { text: "胎児が上大静脈を圧迫し、脳血流が減少する。", isCorrect: false, feedback: "上大静脈の圧迫は起こりません。" },
+                { text: "子宮収縮により血圧が低下する。", isCorrect: false, feedback: "子宮収縮による血圧低下は直接的なメカニズムではありません。" },
+                { text: "プロゲステロンの作用により血管が拡張しすぎる。", isCorrect: false, feedback: "プロゲステロンの血管拡張作用は妊娠初期から見られますが、仰臥位低血圧症候群の直接的な原因ではありません。" }
+            ],
+            mainExplanation: "妊娠後期に仰臥位をとると、増大した子宮が下大静脈を圧迫し、心臓への血液還流が低下します。これにより心拍出量が減少し、母体の血圧が低下する現象を仰臥位低血圧症候群と呼びます。",
+            keywords: ["仰臥位低血圧症候群 メカニズム", "下大静脈圧迫"]
+        },
 
-        // === 新生児管理 (AI追加) ===
+
+        // === 新生児管理 === (全15問)
         {
             id: 501, genre: "新生児管理", difficulty: "中級",
             question: "アプガースコアの評価項目に含まれないのはどれか。",
@@ -1004,8 +1329,116 @@
             mainExplanation: "新生児蘇生法（NCPR）のアルゴリズムでは、適切な陽圧換気を30秒行っても心拍数が60回/分未満の場合、胸骨圧迫を開始することが推奨されています。",
             keywords: ["新生児仮死 蘇生 心拍数", "NCPR 胸骨圧迫"]
         },
+        {
+            id: 507, genre: "新生児管理", difficulty: "中級",
+            question: "新生児の生理的特徴として、体温調節機能が未熟である主な理由はどれか。",
+            options: [
+                { text: "体表面積が小さい", isCorrect: false, feedback: "体表面積は体重に対する比率が大きく、熱放散しやすいです。" },
+                { text: "褐色脂肪組織が少ない", isCorrect: false, feedback: "褐色脂肪組織は新生児に豊富に存在し、熱産生に寄与します。" },
+                { text: "皮下脂肪が少ない、筋肉量が少ない", isCorrect: true, feedback: "正解。保温効果のある皮下脂肪が少なく、熱産生に関わる筋肉量も少ないため、熱放散しやすいです。" },
+                { text: "発汗機能が発達している", isCorrect: false, feedback: "発汗機能は未熟です。" }
+            ],
+            mainExplanation: "新生児は、体重あたりの体表面積が大きく、皮下脂肪が少ないため熱が放散されやすく、また筋肉量が少ないため震えによる熱産生も不十分であるため、体温調節機能が未熟です。",
+            keywords: ["新生児 体温調節", "新生児生理的特徴"]
+        },
+        {
+            id: 508, genre: "新生児管理", difficulty: "上級",
+            question: "新生児の生理的特徴である「新生児中毒疹」について正しいのはどれか。",
+            options: [
+                { text: "生後すぐに現れ、全身に広がる発疹である。", isCorrect: false, feedback: "通常、生後2〜3日頃に出現します。" },
+                { text: "細菌感染が原因であり、抗生剤での治療が必要である。", isCorrect: false, feedback: "原因不明の良性発疹であり、治療は不要です。" },
+                { text: "顔面や体幹に紅斑と黄白色の小丘疹がみられ、数日で自然に消失する。", isCorrect: true, feedback: "正解。新生児に特有の良性発疹で、自然に消えます。" },
+                { text: "アレルギー反応の一種であり、母乳を中止すべきである。", isCorrect: false, feedback: "アレルギーとは関係なく、母乳中止の必要はありません。" }
+            ],
+            mainExplanation: "新生児中毒疹は、生後数日〜1週間頃に新生児の顔面や体幹に現れる、紅斑と黄白色の小丘疹を伴う良性の発疹です。原因は不明ですが、数日で自然に消失し、治療は不要です。",
+            keywords: ["新生児中毒疹", "新生児発疹"]
+        },
+        {
+            id: 509, genre: "新生児管理", difficulty: "鬼レベル",
+            question: "新生児スクリーニングにおけるタンデムマス法導入の意義として最も重要なのはどれか。",
+            options: [
+                { text: "検査費用が大幅に削減された。", isCorrect: false, feedback: "費用は高額ですが、早期診断のメリットが大きいです。" },
+                { text: "一度に検査できる疾患数が飛躍的に増加した。", isCorrect: true, feedback: "正解。従来の検査に比べ、多くの代謝異常症を同時にスクリーニングできるようになりました。" },
+                { text: "採血量が減少し、新生児への負担が軽減された。", isCorrect: false, feedback: "採血量は従来と大きく変わりません。" },
+                { text: "遺伝子診断が可能になった。", isCorrect: false, feedback: "遺伝子診断ではなく、代謝産物の測定によるスクリーニングです。" }
+            ],
+            mainExplanation: "タンデムマス法は、新生児スクリーニングにおいて、一つの血液検体から数十種類の先天性代謝異常症を同時に、かつ高感度に検出することを可能にしました。これにより、早期診断・早期治療が実現し、重篤な後遺症を防ぐことに大きく貢献しています。",
+            keywords: ["新生児スクリーニング タンデムマス法", "先天性代謝異常症"]
+        },
+        {
+            id: 510, genre: "新生児管理", difficulty: "中級",
+            question: "新生児の排便について、生後24時間以内に排泄されるべきものはどれか。",
+            options: [
+                { text: "正常便", isCorrect: false, feedback: "生後数日後から見られます。" },
+                { text: "移行便", isCorrect: false, feedback: "生後2〜3日後から見られます。" },
+                { text: "胎便", isCorrect: true, feedback: "正解。胎便は通常、生後24時間以内に排泄されます。" },
+                { text: "下痢便", isCorrect: false, feedback: "異常な排便です。" }
+            ],
+            mainExplanation: "胎便は、胎児期に腸管内に貯留した粘稠性のある黒緑色の便で、通常は生後24時間以内に排泄されます。24時間以内に排泄されない場合は、腸閉塞などの異常を疑う必要があります。",
+            keywords: ["新生児 排便 胎便", "胎便排泄時間"]
+        },
+        {
+            id: 511, genre: "新生児管理", difficulty: "上級",
+            question: "新生児のビタミンK欠乏性出血症の予防として最も適切なのはどれか。",
+            options: [
+                { text: "出生後すぐにビタミンCを投与する", isCorrect: false, feedback: "ビタミンCは出血症予防には効果がありません。" },
+                { text: "出生後すぐにビタミンKを投与する", isCorrect: true, feedback: "正解。出生直後のビタミンK投与は、新生児のビタミンK欠乏性出血症を予防する上で極めて重要です。" },
+                { text: "母親に妊娠中からビタミンKを摂取させる", isCorrect: false, feedback: "母親の摂取だけでは新生児の出血症予防には不十分です。" },
+                { text: "生後1ヶ月まで母乳を与えない", isCorrect: false, feedback: "母乳育児は推奨されます。ビタミンKは母乳中に少ないため、新生児への投与が必要です。" }
+            ],
+            mainExplanation: "新生児は、出生直後からビタミンKが不足しやすく、ビタミンK欠乏性出血症のリスクがあります。そのため、出生直後のビタミンK製剤の経口または筋肉内投与が推奨されています。",
+            keywords: ["新生児 ビタミンK欠乏性出血症", "ビタミンK投与"]
+        },
+        {
+            id: 512, genre: "新生児管理", difficulty: "鬼レベル",
+            question: "新生児の聴覚スクリーニング検査において、最も一般的に用いられる方法はどれか。",
+            options: [
+                { text: "聴性脳幹反応 (ABR)", isCorrect: false, feedback: "より詳細な検査ですが、一次スクリーニングにはOAEが一般的です。" },
+                { text: "条件詮索反応聴力検査 (COR)", isCorrect: false, feedback: "乳幼児の精密聴力検査で用いられます。" },
+                { text: "自発性耳音響放射 (OAE)", isCorrect: true, feedback: "正解。短時間で簡便に実施できるため、一次スクリーニングとして広く用いられています。" },
+                { text: "純音聴力検査", isCorrect: false, feedback: "対象児が協力的でないと実施が困難です。" }
+            ],
+            mainExplanation: "新生児聴覚スクリーニング検査は、聴覚障害の早期発見・早期療育のために非常に重要です。OAE（自発性耳音響放射）は、非侵襲的で短時間に実施できるため、多くの施設で一次スクリーニングとして採用されています。",
+            keywords: ["新生児聴覚スクリーニング OAE", "聴覚障害 早期発見"]
+        },
+        {
+            id: 513, genre: "新生児管理", difficulty: "中級",
+            question: "新生児の原始反射のうち、哺乳行動に関連する反射はどれか。",
+            options: [
+                { text: "モロー反射", isCorrect: false, feedback: "抱きつき反射です。" },
+                { text: "把握反射", isCorrect: false, feedback: "握る反射です。" },
+                { text: "吸啜反射", isCorrect: true, feedback: "正解。口に触れたものを吸う反射で、哺乳に不可欠です。" },
+                { text: "非対称性緊張性頸反射 (ATNR)", isCorrect: false, feedback: "フェンシングポーズの反射です。" }
+            ],
+            mainExplanation: "吸啜反射は、新生児の口に何かが触れると吸い付く反射で、哺乳行動の基礎となります。この反射は生後数ヶ月で消失し、随意的な吸啜行動へと移行します。",
+            keywords: ["新生児 原始反射 哺乳", "吸啜反射"]
+        },
+        {
+            id: 514, genre: "新生児管理", difficulty: "上級",
+            question: "新生児の呼吸回数と心拍数の正常範囲として適切なのはどれか。",
+            options: [
+                { text: "呼吸: 10〜20回/分、心拍: 60〜100回/分", isCorrect: false, feedback: "これは成人や小児の正常値です。" },
+                { text: "呼吸: 20〜30回/分、心拍: 80〜120回/分", isCorrect: false, feedback: "呼吸数、心拍数ともにまだ低いです。" },
+                { text: "呼吸: 30〜60回/分、心拍: 100〜160回/分", isCorrect: true, feedback: "正解。新生児は成人よりも呼吸・心拍数が速いのが特徴です。" },
+                { text: "呼吸: 60〜80回/分、心拍: 160〜200回/分", isCorrect: false, feedback: "これは頻呼吸・頻脈の範囲です。" }
+            ],
+            mainExplanation: "新生児は成人や小児に比べて、体表面積あたりの代謝が高く、呼吸中枢も未熟なため、呼吸回数や心拍数が速いのが正常範囲です。",
+            keywords: ["新生児 呼吸数 心拍数 正常値", "新生児バイタルサイン"]
+        },
+        {
+            id: 515, genre: "新生児管理", difficulty: "鬼レベル",
+            question: "新生児の低体温が引き起こす可能性のある合併症として最も重篤なのはどれか。",
+            options: [
+                { text: "生理的体重減少の促進", isCorrect: false, feedback: "低体温は体重減少とは直接関連しません。" },
+                { text: "生理的黄疸の悪化", isCorrect: false, feedback: "黄疸悪化の可能性はありますが、最も重篤ではありません。" },
+                { text: "代謝性アシドーシス、呼吸窮迫の悪化", isCorrect: true, feedback: "正解。低体温は代謝性アシドーシスを招き、呼吸窮迫を悪化させるなど、全身状態を急速に悪化させます。" },
+                { text: "新生児中毒疹の発現", isCorrect: false, feedback: "新生児中毒疹は低体温とは関係ありません。" }
+            ],
+            mainExplanation: "新生児は体温調節機能が未熟なため、低体温に陥りやすいです。低体温は、代謝性アシドーシス、低血糖、呼吸窮迫の悪化、凝固異常などを引き起こし、重篤な状態に陥る可能性があるため、厳重な体温管理が必要です。",
+            keywords: ["新生児 低体温 合併症", "新生児体温管理"]
+        },
 
-        // === 産科合併症 (AI追加) ===
+        // === 産科合併症 === (全15問)
         {
             id: 601, genre: "産科合併症", difficulty: "中級",
             question: "妊娠悪阻の症状として最も特徴的なのはどれか。",
@@ -1078,6 +1511,114 @@
             mainExplanation: "HELLP症候群は、妊娠高血圧症候群の重症型で、溶血(Hemolysis)、肝酵素上昇(Elevated Liver enzymes)、血小板減少(Low Platelet count)を特徴とします。",
             keywords: ["HELLP症候群 診断基準", "妊娠高血圧症候群 重症型"]
         },
+        {
+            id: 607, genre: "産科合併症", difficulty: "中級",
+            question: "切迫早産の診断で最も重要な所見はどれか。",
+            options: [
+                { text: "腹部の緊満感", isCorrect: false, feedback: "子宮収縮の自覚症状ですが、診断を確定するものではありません。" },
+                { text: "胎動の減少", isCorrect: false, feedback: "胎動減少は胎児仮死の兆候です。" },
+                { text: "子宮頸管長の短縮と規則的な子宮収縮", isCorrect: true, feedback: "正解。子宮頸管長の短縮と規則的な子宮収縮が診断の根拠となります。" },
+                { text: "性器出血がないこと", isCorrect: false, feedback: "切迫早産でも出血が見られることがあります。" }
+            ],
+            mainExplanation: "切迫早産は、妊娠22週から37週未満で、規則的な子宮収縮と子宮頸管の変化（短縮や開大）が認められ、早産に至る可能性が高い状態です。",
+            keywords: ["切迫早産 診断", "子宮頸管長 短縮"]
+        },
+        {
+            id: 608, genre: "産科合併症", difficulty: "上級",
+            question: "妊娠中の性器出血の原因として、妊娠初期に最も多いのはどれか。",
+            options: [
+                { text: "前置胎盤", isCorrect: false, feedback: "妊娠中期〜後期に発生します。" },
+                { text: "常位胎盤早期剥離", isCorrect: false, feedback: "妊娠後期に発生します。" },
+                { text: "切迫流産", isCorrect: true, feedback: "正解。妊娠初期の性器出血で最も頻度が高い原因です。" },
+                { text: "子宮頸管ポリープ", isCorrect: false, feedback: "妊娠時期に関わらず出血の原因となりえますが、頻度は切迫流産より低いです。" }
+            ],
+            mainExplanation: "妊娠初期の性器出血は、切迫流産が最も一般的な原因です。出血量や腹痛の有無、胎児の状態によって対応が異なります。",
+            keywords: ["妊娠初期 性器出血", "切迫流産"]
+        },
+        {
+            id: 609, genre: "産科合併症", difficulty: "鬼レベル",
+            question: "羊水塞栓症の初期症状として、最も特徴的なのはどれか。",
+            options: [
+                { text: "急激な高血圧", isCorrect: false, feedback: "低血圧になることが多いです。" },
+                { text: "意識障害、呼吸困難、ショック", isCorrect: true, feedback: "正解。急激な呼吸循環不全が羊水塞栓症の典型的な初期症状です。" },
+                { text: "軽度の発熱と倦怠感", isCorrect: false, feedback: "感染症の症状であり、羊水塞栓症とは異なります。" },
+                { text: "持続的な胎動の消失", isCorrect: false, feedback: "胎動消失は胎児仮死の兆候ですが、母体の症状ではありません。" }
+            ],
+            mainExplanation: "羊水塞栓症は、分娩中または分娩直後に羊水成分が母体血中に流入し、急激な呼吸循環不全（呼吸困難、チアノーゼ、低血圧、ショック）を引き起こす重篤な合併症です。",
+            keywords: ["羊水塞栓症 初期症状", "呼吸循環不全 羊水塞栓"]
+        },
+        {
+            id: 610, genre: "産科合併症", difficulty: "中級",
+            question: "妊娠中に発症する貧血で、最も頻度が高いのはどれか。",
+            options: [
+                { text: "巨赤芽球性貧血", isCorrect: false, feedback: "葉酸欠乏による貧血ですが、鉄欠乏性貧血ほど頻繁ではありません。" },
+                { text: "再生不良性貧血", isCorrect: false, feedback: "稀な重篤な貧血です。" },
+                { text: "鉄欠乏性貧血", isCorrect: true, feedback: "正解。胎児への鉄供給増加と循環血液量増加による希釈性変化のため、最も頻度が高いです。" },
+                { text: "溶血性貧血", isCorrect: false, feedback: "稀な貧血です。" }
+            ],
+            mainExplanation: "妊娠中は、胎児の成長に必要な鉄の需要が増加することと、循環血液量の増加による希釈性変化のため、鉄欠乏性貧血が最も頻繁に発生します。",
+            keywords: ["妊娠中 貧血 種類", "鉄欠乏性貧血 妊娠"]
+        },
+        {
+            id: 611, genre: "産科合併症", difficulty: "上級",
+            question: "妊娠中に甲状腺機能亢進症と診断された妊婦の管理で、最も注意すべき合併症はどれか。",
+            options: [
+                { text: "妊娠糖尿病", isCorrect: false, feedback: "関連はありますが、最も注意すべき合併症ではありません。" },
+                { text: "切迫早産", isCorrect: false, feedback: "リスクは増加しますが、最も重篤な合併症ではありません。" },
+                { text: "甲状腺クリーゼ", isCorrect: true, feedback: "正解。甲状腺クリーゼは生命を脅かす重篤な状態であり、特に注意が必要です。" },
+                { text: "巨大児", isCorrect: false, feedback: "むしろ胎児発育不全のリスクがあります。" }
+            ],
+            mainExplanation: "妊娠中の甲状腺機能亢進症は、母体や胎児に様々な合併症を引き起こす可能性がありますが、中でも甲状腺クリーゼは致死率の高い重篤な状態であり、その発症を予防し、早期に診断・治療することが重要です。",
+            keywords: ["妊娠中 甲状腺機能亢進症 合併症", "甲状腺クリーゼ 妊娠"]
+        },
+        {
+            id: 612, genre: "産科合併症", difficulty: "鬼レベル",
+            question: "DIC（播種性血管内凝固症候群）が産科領域で最も多く合併する疾患はどれか。",
+            options: [
+                { text: "妊娠糖尿病", isCorrect: false, feedback: "DICとの直接的な関連は低いです。" },
+                { text: "切迫流産", isCorrect: false, feedback: "DICとの関連は低いです。" },
+                { text: "常位胎盤早期剥離", isCorrect: true, feedback: "正解。剥離した胎盤組織から大量のトロンボプラスチンが放出され、DICを誘発しやすいです。" },
+                { text: "前置胎盤", isCorrect: false, feedback: "出血のリスクは高いですが、DICの合併は常位胎盤早期剥離ほど多くありません。" }
+            ],
+            mainExplanation: "DIC（播種性血管内凝固症候群）は、産科領域では常位胎盤早期剥離に最も多く合併します。剥離した胎盤組織から血液凝固を促進する物質が大量に放出され、全身の血管内で微小血栓が多発し、凝固因子が消費されて出血傾向になる重篤な病態です。",
+            keywords: ["DIC 産科合併症", "常位胎盤早期剥離 DIC"]
+        },
+        {
+            id: 613, genre: "産科合併症", difficulty: "中級",
+            question: "子宮外妊娠の症状として最も多いのはどれか。",
+            options: [
+                { text: "無月経、少量の性器出血、下腹部痛", isCorrect: true, feedback: "正解。これらの症状が典型的にみられます。" },
+                { text: "大量の性器出血と激しい腹痛", isCorrect: false, feedback: "破裂した場合の症状ですが、初期症状としては少ないです。" },
+                { text: "発熱と悪寒", isCorrect: false, feedback: "感染症の症状です。" },
+                { text: "強い吐き気と嘔吐", isCorrect: false, feedback: "妊娠悪阻の症状です。" }
+            ],
+            mainExplanation: "子宮外妊娠（異所性妊娠）は、受精卵が子宮体部以外の場所に着床することです。典型的な症状は、妊娠初期に起こる無月経、少量の性器出血、間欠的な下腹部痛です。破裂すると激しい腹痛とショック状態に陥ります。",
+            keywords: ["子宮外妊娠 症状", "異所性妊娠"]
+        },
+        {
+            id: 614, genre: "産科合併症", difficulty: "上級",
+            question: "羊水過多症の診断基準として、AFI（羊水インデックス）が何cm以上の場合を指すか。",
+            options: [
+                { text: "8cm以上", isCorrect: false, feedback: "これは正常範囲の下限に近い値です。" },
+                { text: "15cm以上", isCorrect: false, feedback: "軽度の羊水過多の範囲です。" },
+                { text: "24cm以上", isCorrect: true, feedback: "正解。AFIが24cm以上で羊水過多症と診断されます。" },
+                { text: "30cm以上", isCorrect: false, feedback: "これは重度の羊水過多です。" }
+            ],
+            mainExplanation: "羊水過多症は、羊水量が異常に増加した状態です。超音波検査でAFI（羊水インデックス）が24cm以上、またはMVP（最大羊水深度）が8cm以上で診断されます。胎児の形態異常や母体の糖尿病などが原因となることがあります。",
+            keywords: ["羊水過多症 診断基準 AFI", "羊水インデックス"]
+        },
+        {
+            id: 615, genre: "産科合併症", difficulty: "鬼レベル",
+            question: "妊娠中に発症する急性脂肪肝（AFLP）の診断基準に含まれる項目として誤っているのはどれか。",
+            options: [
+                { text: "肝機能障害（ALT, ASTの上昇）", isCorrect: false, feedback: "診断基準に含まれます。" },
+                { text: "低血糖", isCorrect: false, feedback: "診断基準に含まれます。" },
+                { text: "高ビリルビン血症", isCorrect: false, feedback: "診断基準に含まれます。" },
+                { text: "高コレステロール血症", isCorrect: true, feedback: "誤り（正解）。急性脂肪肝ではコレステロール値は必ずしも高くなく、むしろ低下することがあります。" }
+            ],
+            mainExplanation: "妊娠中の急性脂肪肝（AFLP）は、肝臓に脂肪が蓄積し、重篤な肝不全をきたす稀な疾患です。肝機能障害、低血糖、高ビリルビン血症、凝固障害などが診断基準に含まれます。高コレステロール血症は直接的な診断基準ではありません。",
+            keywords: ["妊娠中急性脂肪肝 AFLP 診断", "肝機能障害 妊娠"]
+        },
     ];
 
     // --- 2. LOGIC ---
@@ -1121,8 +1662,9 @@
             filtered = filtered.filter(q => q.genre === mode);
         }
 
+        // ここで問題数が足りているかチェック
         if (filtered.length < MAX_QUESTIONS) {
-            alert(`申し訳ありません。「${mode}」の「${selectedDiff}」問題は${MAX_QUESTIONS}問に満たないため、開始できません。他の組み合わせをお試しください。（現在 ${filtered.length} 問）`);
+            alert(`申し訳ありません。「${mode}」の「${selectedDiff}」問題は現在${filtered.length}問しかありません。${MAX_QUESTIONS}問に満たないため、開始できません。他の組み合わせをお試しいただくか、総合演習（Mix）をお選びください。`);
             return;
         }
 
