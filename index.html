@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>助産師国家試験対策ドリル - Pro</title>
+    <style>
+        :root {
+            --primary: #e91e63; /* ピンク */
+            --primary-light: #fce4ec;
+            --primary-dark: #c2185b;
+            --secondary: #00bcd4; /* 水色 */
+            --secondary-light: #e0f7fa;
+            --text: #444;
+            --bg: #fdfdfd;
+            --white: #ffffff;
+            --success: #4caf50;
+            --error: #ef5350;
+            --gray: #9e9e9e;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin: 0;
+            letter-spacing: 0.05em;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            color: var(--text);
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Start Screen & Difficulty */
+        .difficulty-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .diff-label {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .diff-label input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .diff-btn {
+            display: block;
+            padding: 10px 20px;
+            background: var(--white);
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            color: #888;
+            font-weight: bold;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Difficulty Active States */
+        .diff-label input:checked + .diff-btn {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .diff-label input[value="中級"]:checked + .diff-btn {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: var(--white);
+        }
+        .diff-label input[value="上級"]:checked + .diff-btn {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+        .diff-label input[value="鬼レベル"]:checked + .diff-btn {
+            background: #4a148c; /* 紫 */
+            border-color: #4a148c;
+            color: var(--white);
+        }
+
+        .mode-select {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            background: var(--white);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn.secondary {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        .btn.secondary:hover {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        /* Quiz Screen */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-top: 5px solid var(--secondary);
+        }
+
+        .badges {
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-right: 5px;
+            color: var(--white);
+            font-weight: bold;
+        }
+        .badge-genre { background: var(--secondary); }
+        .badge-diff { background: #999; }
+        .badge-diff.中級 { background: var(--secondary); }
+        .badge-diff.上級 { background: var(--primary); }
+        .badge-diff.鬼レベル { background: #4a148c; }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: 16px 20px;
+            text-align: left;
+            background: var(--white);
+            border: 2px solid #eee;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--secondary);
+            background: var(--secondary-light);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        /* Feedback Styles */
+        .option-btn.correct {
+            background: #e8f5e9;
+            border-color: var(--success);
+            color: #2e7d32;
+        }
+
+        .option-btn.incorrect {
+            background: #ffebee;
+            border-color: var(--error);
+            color: #c62828;
+        }
+
+        .option-btn.correct::after {
+            content: "◎";
+            position: absolute;
+            right: 20px;
+            font-weight: bold;
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+        .option-btn.incorrect::after {
+            content: "×";
+            position: absolute;
+            right: 20px;
+            font-weight: bold;
+            color: var(--error);
+            font-size: 1.2rem;
+        }
+
+        /* Explanation Section */
+        .explanation-area {
+            margin-top: 25px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 12px;
+            border: 2px solid var(--secondary-light);
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .exp-header {
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .exp-detail {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .option-feedbacks {
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .option-fb-item {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            padding: 8px;
+            border-radius: 6px;
+            background: #f9f9f9;
+        }
+
+        .fb-marker {
+            display: inline-block;
+            width: 25px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .references {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            font-size: 0.85rem;
+        }
+
+        .ref-link {
+            display: inline-flex;
+            align-items: center;
+            background: var(--secondary-light);
+            color: var(--secondary);
+            padding: 5px 12px;
+            border-radius: 15px;
+            text-decoration: none;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            transition: background 0.2s;
+            font-weight: bold;
+        }
+
+        .ref-link:hover {
+            background: #b2ebf2;
+        }
+
+        .next-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 50px;
+            margin-top: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(233, 30, 99, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Result Screen */
+        .result-summary {
+            text-align: center;
+            background: var(--white);
+            padding: 40px 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .score-display {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .review-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .review-item {
+            background: var(--white);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 6px solid var(--error);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .review-q {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .review-ans {
+            color: var(--error);
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .mode-select { grid-template-columns: 1fr; }
+            .difficulty-selector { gap: 5px; }
+            .diff-btn { padding: 8px 12px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>助産師国家試験対策</h1>
+        <h2>Expert Midwife & Programmer Edition</h2>
+    </header>
+
+    <div id="start-screen" class="screen active">
+        <div style="text-align:center; margin-bottom:20px;">
+            <p>難易度とコースを選んでスタートしてください。（全15問）</p>
+        </div>
+
+        <div class="difficulty-selector">
+            <label class="diff-label">
+                <input type="radio" name="difficulty" value="中級" checked>
+                <span class="diff-btn">中級</span>
+            </label>
+            <label class="diff-label">
+                <input type="radio" name="difficulty" value="上級">
+                <span class="diff-btn">上級</span>
+            </label>
+            <label class="diff-label">
+                <input type="radio" name="difficulty" value="鬼レベル">
+                <span class="diff-btn">鬼レベル</span>
+            </label>
+        </div>
+
+        <div class="mode-select">
+            <button class="btn" onclick="startQuiz('mixed')">総合演習 (Mix)</button>
+            <button class="btn secondary" onclick="startQuiz('助産管理')">助産管理コース</button>
+            <button class="btn secondary" onclick="startQuiz('遺伝子')">遺伝子コース</button>
+            <button class="btn secondary" onclick="startQuiz('超音波検査')">超音波検査コース</button>
+            <button class="btn secondary" onclick="startQuiz('周産期生理')">周産期生理コース</button>
+            <button class="btn secondary" onclick="startQuiz('新生児管理')">新生児管理コース</button>
+            <button class="btn secondary" onclick="startQuiz('産科合併症')">産科合併症コース</button>
+        </div>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="top-bar">
+            <span id="question-counter">Q 1 / 15</span>
+            <span id="score-counter">Score: 0</span>
+        </div>
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="question-box">
+            <div class="badges">
+                <span id="q-genre" class="badge badge-genre">ジャンル</span>
+                <span id="q-diff" class="badge badge-diff">レベル</span>
+            </div>
+            <div id="q-text" class="question-text">ここに問題文が表示されます</div>
+        </div>
+
+        <div id="options-container" class="options-grid">
+        </div>
+
+        <div id="explanation-area" class="explanation-area">
+            <div class="exp-header">
+                <span id="result-icon"></span>
+                <span id="result-text"></span>
+            </div>
+            <div class="exp-detail">
+                <strong>【解説】</strong><br>
+                <span id="main-explanation"></span>
+            </div>
+
+            <div class="option-feedbacks" id="option-feedbacks">
+            </div>
+
+            <div class="references">
+                <strong>【Google検索で確認】</strong><br>
+                <div id="ref-links" style="margin-top:5px;"></div>
+            </div>
+
+            <button class="next-btn" id="next-btn" onclick="nextQuestion()">次の問題へ</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <div class="result-summary">
+            <h2>結果発表</h2>
+            <div class="score-display">
+                <span id="final-score">0</span> / <span id="total-count">15</span>
+            </div>
+            <p id="feedback-message">お疲れ様でした！</p>
+            <div style="margin-top:20px;">
+                <button class="btn" onclick="location.reload()">トップに戻る</button>
+            </div>
+        </div>
+
+        <h3>復習リスト（不正解の問題）</h3>
+        <ul id="review-list" class="review-list">
+        </ul>
+    </div>
+</div>
+
+<script>
+    // --- 1. DATA: Question Database ---
+    // difficulty: "中級", "上級", "鬼レベル"
+    // keywords: Google検索用キーワード
+    const questionDatabase = [
+        // === 助産管理 ===
+        {
+            id: 101, genre: "助産管理", difficulty: "中級",
+            question: "助産師の定義が規定されている法律はどれか。",
+            options: [
+                { text: "医療法", isCorrect: false, feedback: "医療提供体制を定める法律です。" },
+                { text: "保助看法", isCorrect: true, feedback: "保健師助産師看護師法第3条に規定されています。" },
+                { text: "母子保健法", isCorrect: false, feedback: "母性および乳幼児の健康保持・増進が目的です。" },
+                { text: "医師法", isCorrect: false, feedback: "医師の資格等を定める法律です。" }
+            ],
+            mainExplanation: "助産師の定義、資格、業務独占などは「保健師助産師看護師法」で規定されています。",
+            keywords: ["助産師 定義", "保健師助産師看護師法 第3条"]
+        },
+        {
+            id: 102, genre: "助産管理", difficulty: "上級",
+            question: "助産所における嘱託医師・嘱託医療機関について誤っている記述はどれか。",
+            options: [
+                { text: "嘱託医師は産婦人科医でなければならない。", isCorrect: false, feedback: "正しい。原則として産婦人科医です。" },
+                { text: "嘱託医療機関は病院または診療所である。", isCorrect: false, feedback: "正しい。搬送先として確保が必要です。" },
+                { text: "嘱託医師は必ずしも近隣でなくてもよい。", isCorrect: true, feedback: "誤り（正解）。緊急時に対応できるよう、近隣である必要があります。" },
+                { text: "開設時に都道府県知事への届出が必要である。", isCorrect: false, feedback: "正しい。開設届出時に嘱託医等の記載が必要です。" }
+            ],
+            mainExplanation: "嘱託医師および嘱託医療機関は、緊急時に迅速な対応・搬送が可能であるよう、助産所の近隣に確保する必要があります。",
+            keywords: ["助産所 嘱託医師 要件", "医療法 第19条"]
+        },
+        {
+            id: 103, genre: "助産管理", difficulty: "鬼レベル",
+            question: "「院内助産」のシステム構築において、最も重視すべきリスクマネジメントの観点はどれか。",
+            options: [
+                { text: "助産師のみで完結する当直体制の確立", isCorrect: false, feedback: "医師との連携体制が前提であり、助産師のみでの完結を目的化するのは危険です。" },
+                { text: "対象者の選定（スクリーニング）基準の厳格化と遵守", isCorrect: true, feedback: "正解。ローリスク妊婦を正確に選別し、異常発生時に即座に医師へ移行する基準の遵守が安全の要です。" },
+                { text: "自然分娩率の向上を数値目標に掲げる", isCorrect: false, feedback: "数値目標の追求は、無理な分娩介助につながる恐れがあり、安全管理上不適切です。" },
+                { text: "分娩室のアメニティ向上", isCorrect: false, feedback: "満足度には寄与しますが、リスクマネジメントの最優先事項ではありません。" }
+            ],
+            mainExplanation: "院内助産や助産外来において最も重要なのは「正常と異常の境界」を見極めることであり、そのためのスクリーニング基準の作成と遵守が安全管理の核心です。",
+            keywords: ["院内助産 ガイドライン", "院内助産 リスクマネジメント", "助産業務ガイドライン スクリーニング"]
+        },
+        // --- AIが追加した助産管理問題 ---
+        {
+            id: 104, genre: "助産管理", difficulty: "中級",
+            question: "助産師が「へその緒を切る」行為は、保健師助産師看護師法において何と規定されているか。",
+            options: [
+                { text: "助産師の業務ではない", isCorrect: false, feedback: "助産師の業務範囲に含まれます。" },
+                { text: "医師の指示に基づく助産行為", isCorrect: false, feedback: "医師の指示は不要です。" },
+                { text: "助産師の業務として行われる医行為", isCorrect: true, feedback: "助産師が正常な経過の分娩において、自らの判断で行える医行為です。" },
+                { text: "医療行為ではない", isCorrect: false, feedback: "医行為に分類されます。" }
+            ],
+            mainExplanation: "正常な経過の分娩における臍帯切断は、助産師が自らの判断と責任において実施できる医行為として認められています。",
+            keywords: ["助産師 臍帯切断", "助産師 医行為"]
+        },
+        {
+            id: 105, genre: "助産管理", difficulty: "上級",
+            question: "助産所における出産の対象とならないのはどれか。",
+            options: [
+                { text: "妊娠高血圧症候群と診断された妊婦", isCorrect: true, feedback: "助産所は正常分娩が対象であり、ハイリスク妊娠は取り扱いません。" },
+                { text: "前回帝王切開既往があるが、今回は経腟分娩を希望する妊婦", isCorrect: false, feedback: "VBACは助産所では原則行わず、病院での管理が必要です。" },
+                { text: "多胎妊娠", isCorrect: false, feedback: "多胎妊娠はハイリスクであり、助産所での分娩はできません。" },
+                { text: "上記すべて", isCorrect: true, feedback: "妊娠高血圧症候群、前回帝王切開既往、多胎妊娠はいずれも助産所の対象外です。" }
+            ],
+            mainExplanation: "助産所は、正常な妊娠・分娩・産褥経過が見込まれる女性のみを対象とします。リスクのあるケースは医療機関との連携が必要です。",
+            keywords: ["助産所 対象範囲", "助産所 リスク管理"]
+        },
+        {
+            id: 106, genre: "助産管理", difficulty: "鬼レベル",
+            question: "助産師が実施する新生児蘇生法（NCPR）について、AHA（アメリカ心臓協会）のガイドラインで推奨されている胸骨圧迫と人工呼吸の比率はどれか。",
+            options: [
+                { text: "15:2", isCorrect: false, feedback: "これは小児の心肺蘇生における比率です。" },
+                { text: "30:2", isCorrect: false, feedback: "これは成人の心肺蘇生における比率です。" },
+                { text: "3:1", isCorrect: true, feedback: "正解。新生児蘇生では、呼吸性要因が多いため、人工呼吸を重視し3:1の比率が推奨されます。" },
+                { text: "5:1", isCorrect: false, feedback: "これは特別な状況下での比率です。" }
+            ],
+            mainExplanation: "新生児蘇生においては、呼吸不全が主な原因であることが多いため、人工呼吸の重要性が高く、胸骨圧迫3回に対し人工呼吸1回の比率（3:1）が推奨されています。",
+            keywords: ["NCPR 胸骨圧迫 人工呼吸比率", "新生児蘇生ガイドライン"]
+        },
+        {
+            id: 107, genre: "助産管理", difficulty: "中級",
+            question: "助産師が分娩監視装置（CTG）を使用する目的として適切でないのはどれか。",
+            options: [
+                { text: "胎児心拍数陣痛図による胎児well-beingの評価", isCorrect: false, feedback: "主要な目的の一つです。" },
+                { text: "陣痛の頻度と持続時間の客観的把握", isCorrect: false, feedback: "外測陣痛計で陣痛を把握します。" },
+                { text: "分娩進行の客観的指標とする", isCorrect: true, feedback: "分娩進行は内診による子宮口開大度や児頭下降度で評価し、CTGは直接的な進行度を示すものではありません。" },
+                { text: "胎児仮死の早期発見", isCorrect: false, feedback: "胎児心拍数パターンから胎児仮死を疑う所見を早期に発見します。" }
+            ],
+            mainExplanation: "CTGは胎児の状態と陣痛の状況を把握するためのものであり、分娩進行そのものを直接的に評価するものではありません。",
+            keywords: ["分娩監視装置 目的", "CTG 胎児well-being"]
+        },
+        {
+            id: 108, genre: "助産管理", difficulty: "上級",
+            question: "助産外来において、助産師が医師へのコンサルト（相談・依頼）を考慮すべき状況はどれか。",
+            options: [
+                { text: "妊娠37週で子宮口開大2cm、展退度50%の初産婦", isCorrect: false, feedback: "正常分娩に向けた自然な経過であり、直ちにコンサルトの必要はありません。" },
+                { text: "妊娠30週で切迫早産の診断を受けたが、現在症状が落ち着いている妊婦", isCorrect: false, feedback: "症状が落ち着いていれば、医師の管理下で助産師が継続ケアを行うこともあります。" },
+                { text: "妊娠28週の妊婦で、血圧が140/90mmHg以上が2回連続して測定された場合", isCorrect: true, feedback: "正解。妊娠高血圧症候群の疑いがあり、医師による評価が必要です。" },
+                { text: "妊娠40週で陣痛発来がなく、自然陣痛を待機している妊婦", isCorrect: false, feedback: "過期妊娠でなければ、自然陣痛を待機するのは正常な経過です。" }
+            ],
+            mainExplanation: "助産師は常に妊婦の安全を最優先し、異常の兆候が見られた場合は速やかに医師へコンサルトし、適切な医療介入につなげる必要があります。",
+            keywords: ["助産外来 医師へのコンサルト", "ハイリスク妊娠 助産師"]
+        },
+        {
+            id: 109, genre: "助産管理", difficulty: "鬼レベル",
+            question: "助産師がインフォームドコンセント（説明と同意）を得る際に、特に留意すべき事項はどれか。",
+            options: [
+                { text: "簡潔に説明し、同意書に速やかにサインしてもらう", isCorrect: false, feedback: "理解を深めるための十分な時間と情報提供が必要です。" },
+                { text: "専門用語を多用し、助産師の専門性を示す", isCorrect: false, feedback: "分かりやすい言葉で説明し、妊産婦が理解できることが重要です。" },
+                { text: "複数の選択肢がある場合は、助産師が最良と考える選択肢のみを提示する", isCorrect: false, feedback: "複数の選択肢とそのメリット・デメリットを提示し、自己決定を支援します。" },
+                { text: "妊産婦の理解度を確認しながら、質問しやすい雰囲気を作る", isCorrect: true, feedback: "正解。妊産婦が十分に理解し、納得して選択できるよう、コミュニケーションを重視します。" }
+            ],
+            mainExplanation: "インフォームドコンセントは、妊産婦が自らの意思で医療行為を選択するための重要なプロセスです。助産師は、情報の提供だけでなく、その理解を支援し、自己決定を尊重する姿勢が求められます。",
+            keywords: ["インフォームドコンセント 助産師", "妊産婦 自己決定支援"]
+        },
+
+        // === 遺伝子 ===
+        {
+            id: 201, genre: "遺伝子", difficulty: "中級",
+            question: "ダウン症候群で最も頻度の高い核型はどれか。",
+            options: [
+                { text: "標準型21トリソミー", isCorrect: true, feedback: "ダウン症候群の約95%を占めます。" },
+                { text: "転座型", isCorrect: false, feedback: "約3〜4%です。" },
+                { text: "モザイク型", isCorrect: false, feedback: "約1〜2%と稀です。" },
+                { text: "18トリソミー", isCorrect: false, feedback: "これはエドワーズ症候群です。" }
+            ],
+            mainExplanation: "ダウン症候群の大部分は、生殖細胞形成時の染色体不分離による「標準型21トリソミー」です。",
+            keywords: ["ダウン症候群 核型 頻度", "標準型21トリソミー"]
+        },
+        {
+            id: 202, genre: "遺伝子", difficulty: "上級",
+            question: "X連鎖劣性遺伝（潜性遺伝）について正しいのはどれか。",
+            options: [
+                { text: "父親が患者の場合、男児は50%で発症する。", isCorrect: false, feedback: "父親のX染色体は女児にのみ受け継がれるため、男児は発症しません。" },
+                { text: "母親が保因者の場合、女児は50%で発因者になるが、発症は稀である。", isCorrect: true, feedback: "正解。女児は50%で保因者になりますが、発症は稀です。" },
+                { text: "男性の発症者が女性より少ない。", isCorrect: false, feedback: "男性はX染色体が1本しかないため、変異があると必ず発症し、女性より発症者が多くなります。" },
+                { text: "世代を飛ばさずに連続して発症する。", isCorrect: false, feedback: "保因者の女性を通じて世代を飛ばす（隔世遺伝）ように見えるのが特徴です。" }
+            ],
+            mainExplanation: "X連鎖劣性遺伝（血友病、デュシェンヌ型筋ジストロフィーなど）は、X染色体を1本しか持たない男性に重篤な症状が出やすく、女性は保因者となることが多いです。",
+            keywords: ["X連鎖劣性遺伝 特徴", "血友病 遺伝形式"]
+        },
+        {
+            id: 203, genre: "遺伝子", difficulty: "鬼レベル",
+            question: "NIPT（非侵襲的出生前遺伝学的検査）において、陽性的中率に最も大きく影響を与える因子はどれか。",
+            options: [
+                { text: "母体年齢（対象疾患の有病率）", isCorrect: true, feedback: "正解。検査の感度・特異度が同じでも、母体年齢上昇に伴い有病率が上がると陽性的中率は劇的に上昇します。" },
+                { text: "胎児の性別", isCorrect: false, feedback: "性別は異数性検査の的中率に直接的な大きな影響を与えません。" },
+                { text: "妊娠週数（10週以降）", isCorrect: false, feedback: "cfDNA濃度には影響しますが、週数自体よりも有病率（年齢）の影響の方が統計的に大きいです。" },
+                { text: "母体の体重", isCorrect: false, feedback: "肥満はcfDNA濃度低下の原因になりますが、陽性的中率への影響因子としては年齢が支配的です。" }
+            ],
+            mainExplanation: "ベイズの定理により、事前確率（この場合は母体年齢による染色体異常の有病率）が低いと、たとえ検査精度が高くても陽性的中率は低くなります。これが若年者へのNIPT推奨が慎重である理由の一つです。",
+            keywords: ["NIPT 陽性的中率 母体年齢", "ベイズの定理 感度 特異度"]
+        },
+        // --- AIが追加した遺伝子問題 ---
+        {
+            id: 204, genre: "遺伝子", difficulty: "中級",
+            question: "常染色体優性遺伝病の特徴として誤っているのはどれか。",
+            options: [
+                { text: "男女の発症頻度に差がない。", isCorrect: false, feedback: "正しい。常染色体上の遺伝子であるため、性差はありません。" },
+                { text: "患者の子の50%が発症する。", isCorrect: false, feedback: "正しい。片親がヘテロ接合体の場合、子の発症確率は50%です。" },
+                { text: "世代を飛ばして発症することが多い。", isCorrect: true, feedback: "誤り（正解）。優性遺伝は、患者が必ず親のどちらかから遺伝子を受け継ぐため、世代を飛ばさずに連続して発症します。" },
+                { text: "患者の親のどちらか一方は必ず患者である。", isCorrect: false, feedback: "正しい。新生突然変異の場合を除けば、この特徴があります。" }
+            ],
+            mainExplanation: "常染色体優性遺伝は、遺伝子変異が1コピーあれば発症するため、通常は世代を飛ばさずに連続して発症する特徴があります。",
+            keywords: ["常染色体優性遺伝 特徴", "遺伝形式"]
+        },
+        {
+            id: 205, genre: "遺伝子", difficulty: "上級",
+            question: "遺伝カウンセリングにおいて、ノンディレクティブカウンセリングの原則に最も合致するのはどれか。",
+            options: [
+                { text: "カウンセラーが最適な選択肢を提示し、決断を促す。", isCorrect: false, feedback: "ディレクティブなアプローチです。" },
+                { text: "クライエントが自らの価値観に基づき、自己決定できるよう支援する。", isCorrect: true, feedback: "正解。カウンセラーは情報提供に徹し、クライエントの意思決定を尊重します。" },
+                { text: "医学的な見地から、クライエントにとって最も有利な選択肢を強く推奨する。", isCorrect: false, feedback: "これもディレクティブなアプローチです。" },
+                { text: "クライエントの不安を解消するため、特定の検査や治療を積極的に勧める。", isCorrect: false, feedback: "ノンディレクティブとは異なります。" }
+            ],
+            mainExplanation: "ノンディレクティブカウンセリングは、クライエントが自らの意思で情報を整理し、自己決定を下せるように、中立的な立場から支援することを目的とします。",
+            keywords: ["遺伝カウンセリング ノンディレクティブ", "自己決定支援"]
+        },
+        {
+            id: 206, genre: "遺伝子", difficulty: "鬼レベル",
+            question: "遺伝子変異が、メチル化などのエピジェネティックな修飾によって表現型に影響を与える現象はどれか。",
+            options: [
+                { text: "多因子遺伝", isCorrect: false, feedback: "複数の遺伝子と環境要因が関与する遺伝形式です。" },
+                { text: "ミトコンドリア遺伝", isCorrect: false, feedback: "ミトコンドリアDNAの異常による遺伝です。" },
+                { text: "インプリンティング", isCorrect: true, feedback: "正解。親由来の遺伝子の発現がエピジェネティックに制御される現象です。" },
+                { text: "モザイク現象", isCorrect: false, feedback: "一つの個体内に遺伝的に異なる複数の細胞系統が存在する現象です。" }
+            ],
+            mainExplanation: "ゲノムインプリンティングは、親から受け継いだ遺伝子のどちらか一方のみが発現する現象で、DNAメチル化などのエピジェネティック修飾によって制御されます。",
+            keywords: ["ゲノムインプリンティング", "エピジェネティクス 遺伝"]
+        },
+        {
+            id: 207, genre: "遺伝子", difficulty: "中級",
+            question: "新生児スクリーニング検査で発見される疾患のうち、遺伝性代謝疾患に分類されるのはどれか。",
+            options: [
+                { text: "先天性甲状腺機能低下症", isCorrect: false, feedback: "内分泌疾患です。" },
+                { text: "フェニルケトン尿症", isCorrect: true, feedback: "正解。アミノ酸代謝異常症の一つです。" },
+                { text: "先天性副腎過形成症", isCorrect: false, feedback: "内分泌疾患です。" },
+                { text: "神経芽細胞腫", isCorrect: false, feedback: "小児がんです。" }
+            ],
+            mainExplanation: "フェニルケトン尿症は、アミノ酸の一種であるフェニルアラニンを代謝する酵素が欠損しているために起こる遺伝性の代謝疾患です。",
+            keywords: ["新生児スクリーニング 遺伝性代謝疾患", "フェニルケトン尿症"]
+        },
+        {
+            id: 208, genre: "遺伝子", difficulty: "上級",
+            question: "ターナー症候群の核型で最も多いのはどれか。",
+            options: [
+                { text: "47,XXY", isCorrect: false, feedback: "これはクラインフェルター症候群の核型です。" },
+                { text: "45,X", isCorrect: true, feedback: "正解。X染色体のモノソミーが最も多いです。" },
+                { text: "47,XXX", isCorrect: false, feedback: "トリプルX症候群の核型です。" },
+                { text: "47,XY,+21", isCorrect: false, feedback: "男性のダウン症候群の核型です。" }
+            ],
+            mainExplanation: "ターナー症候群は女性にのみ発症し、X染色体が1本しかない（モノソミーX）ことが特徴です。",
+            keywords: ["ターナー症候群 核型", "モノソミーX"]
+        },
+        {
+            id: 209, genre: "遺伝子", difficulty: "鬼レベル",
+            question: "遺伝子治療の種類のうち、生殖細胞系列遺伝子治療の倫理的課題として最も重要なのはどれか。",
+            options: [
+                { text: "治療効果が一時的であること", isCorrect: false, feedback: "これは体細胞遺伝子治療にも当てはまる課題ですが、最も重要ではありません。" },
+                { text: "高額な治療費がかかること", isCorrect: false, feedback: "これも重要な課題ですが、生殖細胞系列に特有の倫理的課題ではありません。" },
+                { text: "次世代に遺伝子改変が継承されること", isCorrect: true, feedback: "正解。子孫に影響が及ぶため、倫理的に非常に慎重な議論が必要です。" },
+                { text: "ウイルスベクターによる免疫反応のリスク", isCorrect: false, feedback: "これも遺伝子治療全般のリスクですが、倫理的課題とは異なります。" }
+            ],
+            mainExplanation: "生殖細胞系列遺伝子治療は、治療を受けた個体だけでなく、その子孫にも遺伝子改変が継承されるため、その影響の予測不能性や人類の遺伝子プールへの影響など、極めて重大な倫理的課題を抱えています。",
+            keywords: ["生殖細胞系列遺伝子治療 倫理", "遺伝子治療 倫理的課題"]
+        },
+
+        // === 超音波検査 ===
+        {
+            id: 301, genre: "超音波検査", difficulty: "中級",
+            question: "妊娠初期の超音波検査で、分娩予定日決定に最も適している指標はどれか。",
+            options: [
+                { text: "GS (胎嚢)", isCorrect: false, feedback: "個体差が大きいです。" },
+                { text: "CRL (頭殿長)", isCorrect: true, feedback: "8〜10週のCRLが最も誤差が少ないです。" },
+                { text: "BPD (児頭大横径)", isCorrect: false, feedback: "妊娠中期以降の指標です。" },
+                { text: "FL (大腿骨長)", isCorrect: false, feedback: "妊娠中期以降の指標です。" }
+            ],
+            mainExplanation: "妊娠8〜10週のCRL（頭殿長）による予定日修正は、最も精度が高いとされています。",
+            keywords: ["分娩予定日 決定 CRL", "妊娠初期 超音波検査"]
+        },
+        {
+            id: 302, genre: "超音波検査", difficulty: "上級",
+            question: "胎児超音波スクリーニングにおいて「double bubble sign」が示唆する疾患はどれか。",
+            options: [
+                { text: "食道閉鎖", isCorrect: false, feedback: "胃泡が見えない、あるいは羊水過多などが特徴です。" },
+                { text: "十二指腸閉鎖", isCorrect: true, feedback: "正解。胃泡と拡張した十二指腸球部が並んで見える像です。" },
+                { text: "横隔膜ヘルニア", isCorrect: false, feedback: "胃泡が胸腔内に見えるなどが特徴です。" },
+                { text: "水頭症", isCorrect: false, feedback: "脳室拡大などが見られます。" }
+            ],
+            mainExplanation: "Double bubble sign（二重泡像）は、十二指腸閉鎖症に特異的な所見です。ダウン症候群の合併率が高いことでも知られます。",
+            keywords: ["double bubble sign 胎児エコー", "十二指腸閉鎖 超音波"]
+        },
+        {
+            id: 303, genre: "超音波検査", difficulty: "鬼レベル",
+            question: "胎児ドプラ検査において、胎児貧血（重度）が疑われる場合の所見として正しいのはどれか。",
+            options: [
+                { text: "臍帯動脈(UA)の血流途絶", isCorrect: false, feedback: "これは胎盤機能不全やIUGRで認められる所見です。" },
+                { text: "中大脳動脈(MCA)の最高血流速度(PSV)上昇", isCorrect: true, feedback: "正解。貧血による血液粘度低下と心拍出量増加により、脳血流速度が上昇します(>1.5MoM)。" },
+                { text: "静脈管(DV)の逆流", isCorrect: false, feedback: "これは心不全や低酸素状態の末期的な所見です。" },
+                { text: "子宮動脈の拡張期ノッチ残存", isCorrect: false, feedback: "これは妊娠高血圧腎症のリスク因子です。" }
+            ],
+            mainExplanation: "胎児貧血（パルボウイルス感染や血液型不適合など）では、血液の粘稠度が下がり、代償的に循環量が増えるため、中大脳動脈の収縮期最高血流速度（MCA-PSV）が上昇します。",
+            keywords: ["胎児貧血 ドプラ MCA-PSV", "中大脳動脈最高血流速度"]
+        },
+        // --- AIが追加した超音波検査問題 ---
+        {
+            id: 304, genre: "超音波検査", difficulty: "中級",
+            question: "胎児の超音波検査で、羊水量の評価に用いられる指標はどれか。",
+            options: [
+                { text: "BPD (児頭大横径)", isCorrect: false, feedback: "胎児の発育指標です。" },
+                { text: "FL (大腿骨長)", isCorrect: false, feedback: "胎児の発育指標です。" },
+                { text: "AFI (羊水インデックス)", isCorrect: true, feedback: "正解。子宮を4分割し、それぞれの最大羊水深度の合計で評価します。" },
+                { text: "AC (腹囲)", isCorrect: false, feedback: "胎児の発育指標です。" }
+            ],
+            mainExplanation: "羊水量は胎児の腎機能や消化管機能、胎盤機能などを反映するため、AFI（羊水インデックス）やMVP（最大羊水深度）で評価されます。",
+            keywords: ["羊水量評価 AFI", "羊水インデックス"]
+        },
+        {
+            id: 305, genre: "超音波検査", difficulty: "上級",
+            question: "子宮内胎児発育遅延 (IUGR) の診断において、超音波検査で重視される項目として最も適切なのはどれか。",
+            options: [
+                { text: "胎児性別", isCorrect: false, feedback: "IUGRの診断には直接関係ありません。" },
+                { text: "臍帯動脈のドプラ波形異常 (PI上昇)", isCorrect: true, feedback: "正解。胎盤機能不全を示唆し、IUGRの重要な所見です。" },
+                { text: "胎児の呼吸様運動の有無", isCorrect: false, feedback: "バイオフィジカルプロファイルの項目ですが、IUGRの診断そのものではありません。" },
+                { text: "羊水過多", isCorrect: false, feedback: "羊水過多はIUGRとは逆の所見です。" }
+            ],
+            mainExplanation: "IUGRの診断では、胎児発育指標の他にも、胎盤機能不全を示す臍帯動脈の脈流抵抗指数（PI）の上昇やAREDV（拡張期血流途絶・逆流）などが重視されます。",
+            keywords: ["IUGR 超音波診断", "臍帯動脈ドプラ IUGR"]
+        },
+        {
+            id: 306, genre: "超音波検査", difficulty: "鬼レベル",
+            question: "胎児の先天性心疾患スクリーニングにおいて、4腔断面図で確認すべき構造として誤っているのはどれか。",
+            options: [
+                { text: "心臓の軸偏位", isCorrect: false, feedback: "心臓の軸偏位は重要な所見です。" },
+                { text: "左右の心室・心房の大きさの対称性", isCorrect: false, feedback: "左右差の有無は重要です。" },
+                { text: "大血管の交差（大動脈と肺動脈）", isCorrect: true, feedback: "誤り（正解）。大血管の交差は4腔断面図では評価できません。流出路断面図で評価します。" },
+                { text: "房室弁の付着位置と開閉", isCorrect: false, feedback: "弁の異常は重要な所見です。" }
+            ],
+            mainExplanation: "4腔断面図は、心臓の4つの部屋（2心房2心室）と房室弁の形態、心軸などを評価しますが、大血管の走行は流出路断面図（LVOT, RVOT）で評価します。",
+            keywords: ["胎児心疾患スクリーニング 4腔断面", "大血管交差 超音波"]
+        },
+        {
+            id: 307, genre: "超音波検査", difficulty: "中級",
+            question: "超音波検査で妊娠週数を推定する際、妊娠初期に最も誤差が少ないのは次のうちどれか。",
+            options: [
+                { text: "BPD（児頭大横径）", isCorrect: false, feedback: "妊娠中期以降の指標です。" },
+                { text: "FL（大腿骨長）", isCorrect: false, feedback: "妊娠中期以降の指標です。" },
+                { text: "GS（胎嚢径）", isCorrect: false, feedback: "個体差が大きく、誤差が大きいです。" },
+                { text: "CRL（頭殿長）", isCorrect: true, feedback: "正解。胎児の成長が均一な妊娠初期に最も正確な週数推定が可能です。" }
+            ],
+            mainExplanation: "妊娠初期（特に7～10週）のCRL（頭殿長）は、胎児の成長に個体差が少ないため、最も正確に妊娠週数を推定できる指標です。",
+            keywords: ["超音波 妊娠週数推定", "CRL 妊娠初期"]
+        },
+        {
+            id: 308, genre: "超音波検査", difficulty: "上級",
+            question: "前置胎盤の診断において、超音波検査で確認すべき最も重要な所見はどれか。",
+            options: [
+                { text: "胎盤の厚さ", isCorrect: false, feedback: "胎盤の厚さは前置胎盤の診断に直接関係しません。" },
+                { text: "胎児の向き", isCorrect: false, feedback: "胎児の向きは分娩様式に関わりますが、前置胎盤の診断ではありません。" },
+                { text: "内子宮口と胎盤の位置関係", isCorrect: true, feedback: "正解。胎盤が内子宮口を覆っているかどうかが前置胎盤の診断基準です。" },
+                { text: "臍帯の付着部位", isCorrect: false, feedback: "臍帯の付着部位は前置胎盤と関連することもありますが、直接の診断基準ではありません。" }
+            ],
+            mainExplanation: "前置胎盤は、胎盤が子宮下部に付着し、内子宮口を覆っている状態を指します。超音波検査で内子宮口と胎盤の位置関係を確認することが診断に不可欠です。",
+            keywords: ["前置胎盤 超音波診断", "内子宮口 胎盤"]
+        },
+        {
+            id: 309, genre: "超音波検査", difficulty: "鬼レベル",
+            question: "胎児水腫の診断基準として、超音波検査で確認される所見として最も適切なのはどれか。",
+            options: [
+                { text: "単一の体腔液貯留", isCorrect: false, feedback: "胎児水腫は複数の体腔液貯留を特徴とします。" },
+                { text: "羊水過少", isCorrect: false, feedback: "羊水過少は胎児水腫の所見ではありません。むしろ羊水過多を伴うことがあります。" },
+                { text: "最低でも2つ以上の体腔液貯留 (胸水、腹水、心嚢液、皮膚浮腫など)", isCorrect: true, feedback: "正解。胎児水腫は、複数の体腔に異常な液貯留がある状態を指します。" },
+                { text: "胎児の体重が妊娠週数に比して著しく小さいこと", isCorrect: false, feedback: "これはIUGRの所見であり、胎児水腫とは異なります。" }
+            ],
+            mainExplanation: "胎児水腫は、胎児の全身に浮腫が見られる重篤な病態で、胸水、腹水、心嚢液、皮膚浮腫のうち2つ以上を認めることで診断されます。",
+            keywords: ["胎児水腫 超音波診断", "非免疫性胎児水腫"]
+        },
+
+        // === 周産期生理 (AI追加) ===
+        {
+            id: 401, genre: "周産期生理", difficulty: "中級",
+            question: "妊娠中に増加するホルモンのうち、子宮収縮を抑制する作用があるのはどれか。",
+            options: [
+                { text: "オキシトシン", isCorrect: false, feedback: "子宮収縮を促進します。" },
+                { text: "プロゲステロン", isCorrect: true, feedback: "正解。妊娠維持に重要なホルモンで、子宮の活動を抑制します。" },
+                { text: "エストロゲン", isCorrect: false, feedback: "子宮の成長や収縮感受性を高めます。" },
+                { text: "プロスタグランジン", isCorrect: false, feedback: "子宮収縮を促進します。" }
+            ],
+            mainExplanation: "プロゲステロンは「妊娠維持ホルモン」とも呼ばれ、子宮平滑筋の弛緩作用や免疫抑制作用などにより、妊娠を維持する上で重要な役割を果たします。",
+            keywords: ["妊娠 ホルモン 子宮収縮", "プロゲステロン 妊娠維持"]
+        },
+        {
+            id: 402, genre: "周産期生理", difficulty: "上級",
+            question: "分娩第1期の潜伏期において、子宮口開大の目安として正しいのはどれか。",
+            options: [
+                { text: "0〜2cm", isCorrect: false, feedback: "これは一般的に初期の潜伏期ですが、より明確な基準があります。" },
+                { text: "0〜3cm", isCorrect: false, feedback: "これは一般的に初期の潜伏期ですが、より明確な基準があります。" },
+                { text: "0〜4cm", isCorrect: true, feedback: "正解。分娩第1期潜伏期は、子宮口が0cmから4cm開大するまでと定義されます。" },
+                { text: "0〜5cm", isCorrect: false, feedback: "これは活動期に近い開大度です。" }
+            ],
+            mainExplanation: "分娩第1期は潜伏期と活動期に分けられ、潜伏期は子宮口が0cmから4cm開大するまで、活動期は4cmから10cm（全開大）までとされています。",
+            keywords: ["分娩第1期 潜伏期", "子宮口開大度"]
+        },
+        {
+            id: 403, genre: "周産期生理", difficulty: "鬼レベル",
+            question: "胎児循環において、出生後に閉鎖する血管・構造として最も遅いのはどれか。",
+            options: [
+                { text: "卵円孔", isCorrect: false, feedback: "出生直後から機能的に閉鎖し始めます。" },
+                { text: "動脈管", isCorrect: false, feedback: "出生後数時間から数日で閉鎖します。" },
+                { text: "臍帯動脈", isCorrect: false, feedback: "臍帯切断後、数分で閉鎖します。" },
+                { text: "静脈管", isCorrect: true, feedback: "正解。出生後数日から数週間かけて閉鎖します。" }
+            ],
+            mainExplanation: "胎児循環の主要なシャントである卵円孔、動脈管、静脈管は出生後の呼吸開始と循環動態の変化に伴い閉鎖しますが、静脈管が最も遅く閉鎖するとされています。",
+            keywords: ["胎児循環 出生後閉鎖", "静脈管閉鎖"]
+        },
+        {
+            id: 404, genre: "周産期生理", difficulty: "中級",
+            question: "妊娠初期に最も多く分泌され、妊娠の診断に用いられるホルモンはどれか。",
+            options: [
+                { text: "エストロゲン", isCorrect: false, feedback: "妊娠中に増加しますが、早期診断にはHCGが使われます。" },
+                { text: "プロゲステロン", isCorrect: false, feedback: "妊娠中に増加しますが、早期診断にはHCGが使われます。" },
+                { text: "ヒト絨毛性ゴナドトロピン (hCG)", isCorrect: true, feedback: "正解。受精卵が着床すると絨毛から分泌され、妊娠検査薬で検出されます。" },
+                { text: "プロラクチン", isCorrect: false, feedback: "授乳に関わるホルモンです。" }
+            ],
+            mainExplanation: "hCGは受精卵が子宮に着床した後、絨毛から分泌されるホルモンで、妊娠初期に急激に増加するため、妊娠の早期診断に用いられます。",
+            keywords: ["妊娠初期ホルモン", "hCG 妊娠診断"]
+        },
+        {
+            id: 405, genre: "周産期生理", difficulty: "上級",
+            question: "分娩第3期における胎盤剥離の徴候として適切でないのはどれか。",
+            options: [
+                { text: "子宮底が臍上まで上昇する", isCorrect: true, feedback: "誤り（正解）。胎盤剥離が始まると、子宮底は臍上ではなく、臍下へ移動し硬くなります。" },
+                { text: "性器出血の増加", isCorrect: false, feedback: "剥離面からの出血が増加します。" },
+                { text: "臍帯の延長", isCorrect: false, feedback: "胎盤が下降するため、臍帯が体外に延長して見えます。" },
+                { text: "母体の腹痛", isCorrect: false, feedback: "胎盤剥離に伴う収縮痛を感じることがあります。" }
+            ],
+            mainExplanation: "胎盤剥離が始まると、子宮底は収縮して硬くなり、臍上ではなく臍下へ移動します。性器出血の増加や臍帯の延長も徴候です。",
+            keywords: ["胎盤剥離 徴候", "分娩第3期"]
+        },
+        {
+            id: 406, genre: "周産期生理", difficulty: "鬼レベル",
+            question: "妊娠中の母体における血液凝固能の変化で正しいのはどれか。",
+            options: [
+                { text: "凝固因子は全体的に減少する。", isCorrect: false, feedback: "一部を除き、凝固因子は増加傾向にあります。" },
+                { text: "線溶系は亢進する。", isCorrect: false, feedback: "線溶系は抑制され、血栓形成傾向になります。" },
+                { text: "血小板数は著しく減少する。", isCorrect: false, feedback: "血小板数は軽度減少または変化なしですが、著しい減少は異常です。" },
+                { text: "血栓形成傾向が増大する。", isCorrect: true, feedback: "正解。凝固因子の増加と線溶系の抑制により、血栓塞栓症のリスクが高まります。" }
+            ],
+            mainExplanation: "妊娠中は、分娩時の出血に備えて凝固因子が増加し、線溶系が抑制されるため、血液は凝固亢進状態となり、血栓塞栓症のリスクが高まります。",
+            keywords: ["妊娠中 血液凝固能", "妊娠 血栓リスク"]
+        },
+
+        // === 新生児管理 (AI追加) ===
+        {
+            id: 501, genre: "新生児管理", difficulty: "中級",
+            question: "アプガースコアの評価項目に含まれないのはどれか。",
+            options: [
+                { text: "心拍数", isCorrect: false, feedback: "含まれます。" },
+                { text: "呼吸", isCorrect: false, feedback: "含まれます。" },
+                { text: "体温", isCorrect: true, feedback: "正解。体温はアプガースコアには含まれません。" },
+                { text: "皮膚色", isCorrect: false, feedback: "含まれます。" }
+            ],
+            mainExplanation: "アプガースコアは、心拍数、呼吸、筋緊張、刺激に対する反応、皮膚色の5項目で新生児の状態を評価します。",
+            keywords: ["アプガースコア 項目", "新生児評価"]
+        },
+        {
+            id: 502, genre: "新生児管理", difficulty: "上級",
+            question: "新生児の生理的体重減少について正しいのはどれか。",
+            options: [
+                { text: "生後24時間以内に最大となる。", isCorrect: false, feedback: "通常、生後3〜5日頃に最大となります。" },
+                { text: "減少率は出生体重の15%を超えることが多い。", isCorrect: false, feedback: "通常、出生体重の5〜10%程度です。" },
+                { text: "原因は主に不感蒸泄と排泄、哺乳量不足である。", isCorrect: true, feedback: "正解。体外水分喪失と哺乳量不足が主な原因です。" },
+                { text: "減少が著しい場合は、すぐに輸液を開始する。", isCorrect: false, feedback: "まずは哺乳量の確認や指導を行い、必要に応じて検討します。" }
+            ],
+            mainExplanation: "生理的体重減少は、出生後数日で起こる一時的な体重減少で、通常は出生体重の5〜10%程度です。水分喪失と哺乳量不足が主な原因ですが、適切なケアで回復します。",
+            keywords: ["新生児 生理的体重減少", "新生児 体重減少 原因"]
+        },
+        {
+            id: 503, genre: "新生児管理", difficulty: "鬼レベル",
+            question: "新生児の低血糖の診断基準として、血糖値が何mg/dL未満である場合を指すか。",
+            options: [
+                { text: "50mg/dL", isCorrect: false, feedback: "これは成人の低血糖の基準に近い値です。" },
+                { text: "45mg/dL", isCorrect: true, feedback: "正解。新生児では血糖値45mg/dL未満が低血糖と診断されます。" },
+                { text: "40mg/dL", isCorrect: false, feedback: "これはより重度の低血糖を示す値です。" },
+                { text: "30mg/dL", isCorrect: false, feedback: "これは非常に危険な低血糖です。" }
+            ],
+            mainExplanation: "新生児の低血糖は、特に早産児や低出生体重児、糖尿病母体児などでリスクが高く、血糖値が45mg/dL未満で診断され、速やかな対応が必要です。",
+            keywords: ["新生児 低血糖 診断基準", "新生児血糖値"]
+        },
+        {
+            id: 504, genre: "新生児管理", difficulty: "中級",
+            question: "新生児の生理的黄疸について正しいのはどれか。",
+            options: [
+                { text: "生後24時間以内に発現する。", isCorrect: false, feedback: "生後24時間以内の黄疸は病的黄疸を疑います。" },
+                { text: "直接ビリルビンが優位である。", isCorrect: false, feedback: "間接ビリルビンが優位です。" },
+                { text: "生後2〜3日頃から出現し、1週間程度で消失する。", isCorrect: true, feedback: "正解。肝機能の未熟性によるもので、一時的なものです。" },
+                { text: "すべての新生児に治療が必要である。", isCorrect: false, feedback: "治療が必要なのは、ビリルビン値が高い場合や病的黄疸の場合です。" }
+            ],
+            mainExplanation: "生理的黄疸は、新生児の肝機能の未熟性により間接ビリルビンが一時的に上昇する現象で、通常は生後2〜3日頃から出現し、特別な治療を必要とせずに消失します。",
+            keywords: ["新生児 生理的黄疸", "間接ビリルビン"]
+        },
+        {
+            id: 505, genre: "新生児管理", difficulty: "上級",
+            question: "新生児の呼吸窮迫症候群（RDS）の主な原因はどれか。",
+            options: [
+                { text: "胎便吸引症候群", isCorrect: false, feedback: "これは別の呼吸障害の原因です。" },
+                { text: "肺サーファクタント欠乏", isCorrect: true, feedback: "正解。サーファクタント不足により肺胞が虚脱しやすくなります。" },
+                { text: "先天性心疾患", isCorrect: false, feedback: "心疾患は呼吸困難を引き起こすことがありますが、RDSの主な原因ではありません。" },
+                { text: "横隔膜ヘルニア", isCorrect: false, feedback: "これも呼吸障害の原因ですが、RDSとは異なります。" }
+            ],
+            mainExplanation: "呼吸窮迫症候群（RDS）は、早産児に多く見られ、肺胞の表面張力を低下させる肺サーファクタントの産生不足が主な原因です。",
+            keywords: ["新生児 呼吸窮迫症候群 原因", "肺サーファクタント欠乏"]
+        },
+        {
+            id: 506, genre: "新生児管理", difficulty: "鬼レベル",
+            question: "新生児仮死の蘇生において、心拍数60回/分未満が持続する場合の次の対応として最も適切なのはどれか。",
+            options: [
+                { text: "酸素投与を継続し、経過観察する。", isCorrect: false, feedback: "心拍数60回/分未満は緊急性が高く、より積極的な介入が必要です。" },
+                { text: "胸骨圧迫を開始する。", isCorrect: true, feedback: "正解。換気を適切に行っても心拍数60回/分未満が持続する場合は、胸骨圧迫を開始します。" },
+                { text: "アドレナリンを投与する。", isCorrect: false, feedback: "胸骨圧迫を行っても改善しない場合に検討されます。" },
+                { text: "体位変換を行い、刺激を与える。", isCorrect: false, feedback: "より重症な状態であり、これだけでは不十分です。" }
+            ],
+            mainExplanation: "新生児蘇生法（NCPR）のアルゴリズムでは、適切な陽圧換気を30秒行っても心拍数が60回/分未満の場合、胸骨圧迫を開始することが推奨されています。",
+            keywords: ["新生児仮死 蘇生 心拍数", "NCPR 胸骨圧迫"]
+        },
+
+        // === 産科合併症 (AI追加) ===
+        {
+            id: 601, genre: "産科合併症", difficulty: "中級",
+            question: "妊娠悪阻の症状として最も特徴的なのはどれか。",
+            options: [
+                { text: "妊娠初期の軽度の吐き気", isCorrect: false, feedback: "これはつわり（悪阻）の一般的な症状ですが、悪阻はより重度です。" },
+                { text: "体重減少、脱水、電解質異常を伴う重度の嘔吐", isCorrect: true, feedback: "正解。通常のつわりと異なり、治療が必要な状態です。" },
+                { text: "妊娠後期にみられる足のむくみ", isCorrect: false, feedback: "これは妊娠後期の生理的変化または妊娠高血圧症候群の症状です。" },
+                { text: "子宮収縮に伴う下腹部痛", isCorrect: false, feedback: "これは切迫流産・早産などの症状です。" }
+            ],
+            mainExplanation: "妊娠悪阻は、通常のつわりとは異なり、著しい嘔吐により体重減少、脱水、電解質異常などをきたす病的な状態であり、入院治療が必要となることもあります。",
+            keywords: ["妊娠悪阻 症状", "つわり 妊娠悪阻 違い"]
+        },
+        {
+            id: 602, genre: "産科合併症", difficulty: "上級",
+            question: "妊娠高血圧症候群の診断基準に含まれないのはどれか。",
+            options: [
+                { text: "収縮期血圧140mmHg以上または拡張期血圧90mmHg以上", isCorrect: false, feedback: "診断基準に含まれます。" },
+                { text: "蛋白尿", isCorrect: false, feedback: "診断基準に含まれます。" },
+                { text: "妊娠20週以降に発症", isCorrect: false, feedback: "診断基準に含まれます。" },
+                { text: "妊娠初期からの高血圧", isCorrect: true, feedback: "誤り（正解）。妊娠初期からの高血圧は、高血圧合併妊娠であり、妊娠高血圧症候群とは区別されます。" }
+            ],
+            mainExplanation: "妊娠高血圧症候群は、妊娠20週以降に初めて高血圧と蛋白尿を認める場合に診断されます。妊娠前から高血圧がある場合は「高血圧合併妊娠」と診断されます。",
+            keywords: ["妊娠高血圧症候群 診断基準", "高血圧合併妊娠"]
+        },
+        {
+            id: 603, genre: "産科合併症", difficulty: "鬼レベル",
+            question: "常位胎盤早期剥離の症状として、最も緊急性が高いのはどれか。",
+            options: [
+                { text: "軽度の性器出血", isCorrect: false, feedback: "軽度の出血だけで緊急性が高いとは限りません。" },
+                { text: "子宮の板状硬、持続的な激しい腹痛", isCorrect: true, feedback: "正解。子宮の板状硬と激しい腹痛は、胎盤剥離が進行していることを示す緊急性の高い症状です。" },
+                { text: "胎動の減少", isCorrect: false, feedback: "胎動減少は胎児仮死の兆候ですが、常位胎盤早期剥離に特異的ではありません。" },
+                { text: "軽い子宮収縮", isCorrect: false, feedback: "軽い子宮収縮は前駆陣痛などでも見られます。" }
+            ],
+            mainExplanation: "常位胎盤早期剥離は、分娩前に胎盤が子宮壁から剥がれてしまう重篤な合併症です。子宮の板状硬結と激しい持続的な腹痛は、胎盤剥離が広範囲に及んでいる可能性を示唆し、母児ともに危険な状態です。",
+            keywords: ["常位胎盤早期剥離 症状", "子宮板状硬"]
+        },
+        {
+            id: 604, genre: "産科合併症", difficulty: "中級",
+            question: "妊娠糖尿病の診断に用いられる検査はどれか。",
+            options: [
+                { text: "空腹時血糖値のみ", isCorrect: false, feedback: "これだけでは不十分です。" },
+                { text: "HbA1c", isCorrect: false, feedback: "過去1〜2ヶ月の血糖コントロール状態を反映しますが、妊娠糖尿病の診断にはOGTTが一般的です。" },
+                { text: "75g経口ブドウ糖負荷試験 (OGTT)", isCorrect: true, feedback: "正解。診断に最も広く用いられる検査です。" },
+                { text: "尿糖検査のみ", isCorrect: false, feedback: "尿糖は陽性でも血糖値が正常な場合があり、診断には不十分です。" }
+            ],
+            mainExplanation: "妊娠糖尿病は、妊娠中に初めて発見または発症した糖尿病に至っていない糖代謝異常を指し、75gOGTTで診断されます。",
+            keywords: ["妊娠糖尿病 診断", "75gOGTT 妊娠"]
+        },
+        {
+            id: 605, genre: "産科合併症", difficulty: "上級",
+            question: "分娩後出血の主な原因として最も頻度が高いのはどれか。",
+            options: [
+                { text: "産道損傷", isCorrect: false, feedback: "原因の一つですが、弛緩出血ほどではありません。" },
+                { text: "凝固障害", isCorrect: false, feedback: "稀な原因です。" },
+                { text: "子宮弛緩症", isCorrect: true, feedback: "正解。子宮が十分に収縮せず、胎盤付着部からの出血が止まらない状態です。" },
+                { text: "胎盤遺残", isCorrect: false, feedback: "原因の一つですが、弛緩出血ほどではありません。" }
+            ],
+            mainExplanation: "分娩後出血の約70〜80%は子宮弛緩症が原因とされており、子宮収縮薬の投与や子宮マッサージなどで対応します。",
+            keywords: ["分娩後出血 原因", "子宮弛緩症"]
+        },
+        {
+            id: 606, genre: "産科合併症", difficulty: "鬼レベル",
+            question: "HELLP症候群の診断基準に含まれる項目として誤っているのはどれか。",
+            options: [
+                { text: "溶血 (Hemolysis)", isCorrect: false, feedback: "含まれます。" },
+                { text: "肝酵素上昇 (Elevated Liver enzymes)", isCorrect: false, feedback: "含まれます。" },
+                { text: "血小板減少 (Low Platelet count)", isCorrect: false, feedback: "含まれます。" },
+                { text: "高血糖 (High blood glucose)", isCorrect: true, feedback: "誤り（正解）。HELLP症候群は高血糖とは直接関係ありません。" }
+            ],
+            mainExplanation: "HELLP症候群は、妊娠高血圧症候群の重症型で、溶血(Hemolysis)、肝酵素上昇(Elevated Liver enzymes)、血小板減少(Low Platelet count)を特徴とします。",
+            keywords: ["HELLP症候群 診断基準", "妊娠高血圧症候群 重症型"]
+        },
+    ];
+
+    // --- 2. LOGIC ---
+
+    let currentQuestions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let userMistakes = [];
+    const MAX_QUESTIONS = 15; // 出題数を15問に設定
+
+    // Elements
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const questionText = document.getElementById('q-text');
+    const genreBadge = document.getElementById('q-genre');
+    const diffBadge = document.getElementById('q-diff');
+    const optionsContainer = document.getElementById('options-container');
+    const progressFill = document.getElementById('progress-fill');
+    const explanationArea = document.getElementById('explanation-area');
+    const nextBtn = document.getElementById('next-btn');
+
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function startQuiz(mode) {
+        // Get selected difficulty
+        const diffRadios = document.getElementsByName('difficulty');
+        let selectedDiff = "中級";
+        for(const r of diffRadios) if(r.checked) selectedDiff = r.value;
+
+        // Filter
+        let filtered = questionDatabase.filter(q => q.difficulty === selectedDiff);
+
+        if (mode !== 'mixed') {
+            filtered = filtered.filter(q => q.genre === mode);
+        }
+
+        if (filtered.length < MAX_QUESTIONS) {
+            alert(`申し訳ありません。「${mode}」の「${selectedDiff}」問題は${MAX_QUESTIONS}問に満たないため、開始できません。他の組み合わせをお試しください。（現在 ${filtered.length} 問）`);
+            return;
+        }
+
+        // Setup
+        shuffle(filtered);
+        currentQuestions = filtered.slice(0, MAX_QUESTIONS);
+
+        currentQuestionIndex = 0;
+        score = 0;
+        userMistakes = [];
+
+        startScreen.classList.remove('active');
+        resultScreen.classList.remove('active');
+        quizScreen.classList.add('active');
+
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const q = currentQuestions[currentQuestionIndex];
+
+        // UI
+        questionText.textContent = q.question;
+        genreBadge.textContent = q.genre;
+        diffBadge.textContent = q.difficulty;
+        diffBadge.className = `badge badge-diff ${q.difficulty}`; // 色変え用クラス
+
+        document.getElementById('question-counter').textContent = `Q ${currentQuestionIndex + 1} / ${currentQuestions.length}`;
+        document.getElementById('score-counter').textContent = `Score: ${score}`;
+
+        const percent = ((currentQuestionIndex) / currentQuestions.length) * 100;
+        progressFill.style.width = `${percent}%`;
+
+        explanationArea.style.display = 'none';
+        nextBtn.style.display = 'none';
+        optionsContainer.innerHTML = '';
+
+        // Options
+        const optionsToShow = [...q.options];
+        // shuffle(optionsToShow); // 選択肢ランダム化する場合はコメントアウト解除
+
+        optionsToShow.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt.text;
+            btn.onclick = () => handleAnswer(opt, btn, q);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(selectedOption, btnElement, questionObj) {
+        // Lock UI
+        const allBtns = optionsContainer.querySelectorAll('.option-btn');
+        allBtns.forEach(b => b.disabled = true);
+        nextBtn.style.display = 'block';
+
+        const isCorrect = selectedOption.isCorrect;
+
+        if (isCorrect) {
+            btnElement.classList.add('correct');
+            score++;
+            document.getElementById('result-icon').textContent = "⭕";
+            document.getElementById('result-text').textContent = "正解！";
+            document.getElementById('result-text').style.color = "var(--success)";
+        } else {
+            btnElement.classList.add('incorrect');
+            allBtns.forEach(b => {
+                if (b.textContent === questionObj.options.find(o => o.isCorrect).text) {
+                    b.classList.add('correct');
+                }
+            });
+            document.getElementById('result-icon').textContent = "❌";
+            document.getElementById('result-text').textContent = "不正解...";
+            document.getElementById('result-text').style.color = "var(--error)";
+
+            userMistakes.push({
+                question: questionObj.question,
+                correctAnswer: questionObj.options.find(o => o.isCorrect).text,
+                explanation: questionObj.mainExplanation
+            });
+        }
+        document.getElementById('score-counter').textContent = `Score: ${score}`;
+
+        // Explanation & Links
+        document.getElementById('main-explanation').textContent = questionObj.mainExplanation;
+
+        // Build Google Search Links
+        const refContainer = document.getElementById('ref-links');
+        refContainer.innerHTML = '';
+        if (questionObj.keywords && questionObj.keywords.length > 0) {
+            questionObj.keywords.forEach(kw => {
+                const link = document.createElement('a');
+                link.className = 'ref-link';
+                // 検索URL生成
+                link.href = `https://www.google.com/search?q=${encodeURIComponent(kw)}`;
+                link.target = "_blank";
+                link.innerHTML = `🔍 ${kw}`;
+                refContainer.appendChild(link);
+            });
+        } else {
+            refContainer.textContent = "関連キーワードなし";
+        }
+
+        // Option Feedback
+        const fbContainer = document.getElementById('option-feedbacks');
+        fbContainer.innerHTML = '';
+        questionObj.options.forEach((opt) => {
+            const item = document.createElement('div');
+            item.className = 'option-fb-item';
+            const marker = opt.isCorrect ? "○" : "×";
+            const color = opt.isCorrect ? "var(--success)" : "var(--error)";
+            item.innerHTML = `<span class="fb-marker" style="color:${color}">${marker}</span> <b>${opt.text}</b><br><span style="font-size:0.85rem; color:#666; margin-left:28px; display:block; margin-top:2px;">👉 ${opt.feedback}</span>`;
+            fbContainer.appendChild(item);
+        });
+
+        explanationArea.style.display = 'block';
+        explanationArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < currentQuestions.length) {
+            renderQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        quizScreen.classList.remove('active');
+        resultScreen.classList.add('active');
+
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('total-count').textContent = currentQuestions.length;
+
+        const msg = document.getElementById('feedback-message');
+        const percentage = (score / currentQuestions.length) * 100;
+
+        if (percentage === 100) {
+            msg.textContent = "素晴らしい！完璧です！🎉";
+            msg.style.color = "var(--primary)";
+        } else if (percentage >= 80) {
+            msg.textContent = "合格圏内です！その調子！👍";
+            msg.style.color = "var(--secondary)";
+        } else {
+            msg.textContent = "復習して弱点を克服しましょう！💪";
+            msg.style.color = "var(--text)";
+        }
+
+        const list = document.getElementById('review-list');
+        list.innerHTML = '';
+        if (userMistakes.length === 0) {
+            list.innerHTML = '<li style="text-align:center; list-style:none; padding:20px;">全問正解です！復習事項はありません✨</li>';
+        } else {
+            userMistakes.forEach(mistake => {
+                const li = document.createElement('li');
+                li.className = 'review-item';
+                li.innerHTML = `
+                    <div class="review-q">Q. ${mistake.question}</div>
+                    <div class="review-ans">正解: ${mistake.correctAnswer}</div>
+                    <div style="font-size:0.9rem; color:#555;">${mistake.explanation}</div>
+                `;
+                list.appendChild(li);
+            });
+        }
+    }
+</script>
+</body>
+</html>
